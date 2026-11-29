@@ -1,6 +1,6 @@
 import { useRef } from "react";
-import { Phone } from "lucide-react";
-import Button from "../../common/Button.jsx";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { companyInfo } from "../../../data/navigation.js";
 import { useGsapContext } from "../../../animations/pageAnimations.js";
 
@@ -10,15 +10,17 @@ export default function FinalCTA() {
   useGsapContext(sectionRef, ({ gsap, prefersReducedMotion, scope }) => {
     if (prefersReducedMotion) return;
 
-    gsap.from(".final-cta-reveal", {
+    gsap.from(".home-cta-reveal", {
       opacity: 0,
-      y: 24,
-      duration: 0.75,
-      stagger: 0.12,
+      y: 18,
+      duration: 0.65,
+      stagger: 0.08,
       ease: "power3.out",
+      immediateRender: false,
+      clearProps: "transform,opacity",
       scrollTrigger: {
         trigger: scope,
-        start: "top 80%",
+        start: "top 86%",
         once: true,
       },
     });
@@ -27,42 +29,45 @@ export default function FinalCTA() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[linear-gradient(125deg,#008FCB_0%,#03AFF7_58%,#008FCB_100%)] py-24 text-white sm:py-28"
+      className="bg-white py-20 text-[#102A40] sm:py-24"
     >
-      {/* Technical Line Graphics */}
-      <div className="pointer-events-none absolute inset-0 opacity-15 [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:64px_64px]" />
-      <div className="pointer-events-none absolute -right-24 -bottom-24 size-[420px] rounded-full border border-white/20" />
+      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
+        <div className="overflow-hidden rounded-[16px] bg-[linear-gradient(125deg,#102A40_0%,#142B3D_55%,#008FCB_100%)] p-8 text-white sm:p-12 lg:p-14">
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="home-cta-reveal flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#03AFF7] uppercase">
+                <MapPin size={15} aria-hidden="true" />
+                <span>Serving {companyInfo.serviceRegionSummary}</span>
+              </div>
 
-      <div className="relative mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-        <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
-          <div className="max-w-[660px]">
-            <span className="final-cta-reveal inline-flex items-center gap-2.5 text-[10px] font-bold tracking-[0.18em] text-white/90 uppercase sm:text-[11px]">
-              <span className="h-px w-6 bg-white" />
-              DAVIDSON WELL DRILLING, INC. · EST. 1973
-            </span>
+              <h2 className="home-cta-reveal mt-4 font-heading text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white [text-wrap:balance]">
+                Ready to Plan Your Well or Geothermal Project?
+              </h2>
 
-            <h2 className="final-cta-reveal mt-4 font-heading text-[clamp(38px,4.8vw,64px)] font-extrabold leading-[1.05] tracking-[-0.04em] text-white">
-              Let&apos;s Get to the Source.
-            </h2>
+              <p className="home-cta-reveal mt-4 max-w-[540px] text-[15px] leading-[1.75] text-white/85 sm:text-base">
+                Share your property location and project scope with Davidson
+                Well Drilling, Inc. to schedule an estimate or discuss pump,
+                hydrofracturing, or ground loop requirements.
+              </p>
+            </div>
 
-            <p className="final-cta-reveal mt-5 max-w-[540px] text-[15px] leading-[1.8] text-white/95 sm:text-base">
-              Have a water well or geothermal project in mind? Connect with
-              Davidson Well Drilling to discuss your requirements.
-            </p>
-          </div>
+            <div className="home-cta-reveal flex flex-col items-start gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
+              <Link
+                to="/request-estimate"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 whitespace-nowrap rounded-[6px] bg-[#03AFF7] px-6 py-3.5 text-sm font-extrabold text-white transition-colors duration-200 hover:bg-[#008FCB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7]"
+              >
+                <span>Request an Estimate</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
 
-          <div className="final-cta-reveal flex flex-wrap items-center gap-4">
-            <Button to="/request-estimate" variant="white">
-              Request an Estimate
-            </Button>
-
-            <a
-              href={companyInfo.phoneHref}
-              className="inline-flex items-center gap-2 rounded-[6px] border border-white/40 px-5 py-3.5 text-xs font-extrabold text-white transition-colors hover:border-white hover:bg-white/10"
-            >
-              <Phone size={15} />
-              {companyInfo.phoneDisplay}
-            </a>
+              <a
+                href={companyInfo.phoneHref}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-[6px] border border-white/30 bg-[#142B3D]/80 px-5 py-3.5 text-sm font-bold text-white transition-colors duration-200 hover:border-[#03AFF7] hover:bg-[#142B3D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7]"
+              >
+                <Phone size={16} className="text-[#03AFF7]" aria-hidden="true" />
+                <span className="tabular-nums">{companyInfo.phoneDisplay}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
