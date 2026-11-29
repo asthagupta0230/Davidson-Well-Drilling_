@@ -1,9 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap");
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", sans-serif;
   --font-heading: "Manrope", sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
   --color-davidson-blue: #03AFF7;
   --color-davidson-deep: #008FCB;
   --color-davidson-mist: #F2F8FC;
