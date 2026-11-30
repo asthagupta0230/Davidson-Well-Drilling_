@@ -17,14 +17,15 @@ export default function RequestEstimate() {
       <main>
         <EstimateHero />
 
-        <section className="py-20 sm:py-24">
-          <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-            <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12">
-              <div className="lg:col-span-5">
+        <section className="relative bg-white py-12 sm:py-16 lg:py-20">
+          <div className="home-fine-grid pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+          <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-4">
                 <ContactInformation />
               </div>
 
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-8">
                 <EstimateForm />
               </div>
             </div>

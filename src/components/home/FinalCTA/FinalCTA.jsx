@@ -1,73 +1,79 @@
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { companyInfo } from "../../../data/navigation.js";
-import { useGsapContext } from "../../../animations/pageAnimations.js";
 
 export default function FinalCTA() {
-  const sectionRef = useRef(null);
-
-  useGsapContext(sectionRef, ({ gsap, prefersReducedMotion, scope }) => {
-    if (prefersReducedMotion) return;
-
-    gsap.from(".home-cta-reveal", {
-      opacity: 0,
-      y: 18,
-      duration: 0.65,
-      stagger: 0.08,
-      ease: "power3.out",
-      immediateRender: false,
-      clearProps: "transform,opacity",
-      scrollTrigger: {
-        trigger: scope,
-        start: "top 86%",
-        once: true,
-      },
-    });
-  });
-
   return (
-    <section
-      ref={sectionRef}
-      className="bg-white py-12 text-[#102A40] sm:py-16"
-    >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        <div className="overflow-hidden rounded-[16px] bg-[linear-gradient(125deg,#102A40_0%,#142B3D_55%,#008FCB_100%)] p-5 text-white sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
-              <div className="home-cta-reveal flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#03AFF7] uppercase">
-                <MapPin size={15} aria-hidden="true" />
-                <span>Serving {companyInfo.serviceRegionSummary}</span>
-              </div>
+    <section className="bg-[#F2F8FC] pt-4 pb-14 text-[#102A40] sm:pb-20">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+        <div className="relative overflow-hidden bg-[#102A40] px-5 py-11 text-white sm:px-9 sm:py-14 lg:px-12 lg:py-16">
+          <div className="home-blueprint-grid pointer-events-none absolute inset-0 opacity-[0.14]" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -bottom-16 select-none font-heading text-[30vw] leading-none font-extrabold tracking-[-0.09em] text-white/[0.035] lg:text-[22rem]"
+          >
+            1973
+          </span>
 
-              <h2 className="home-cta-reveal mt-4 font-heading text-[clamp(1.85rem,4vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white [text-wrap:balance]">
-                Ready to Plan Your Well or Geothermal Project?
+          <div className="relative grid gap-9 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-3 text-[9px] font-extrabold tracking-[0.24em] text-[#03AFF7] uppercase sm:text-[10px]">
+                <span className="h-px w-7 bg-[#03AFF7]" />
+                Start a project
+              </span>
+
+              <h2 className="mt-4 max-w-[560px] font-heading text-[clamp(2.6rem,6vw,5rem)] leading-[0.9] font-extrabold tracking-[-0.065em] text-white">
+                Let&apos;s go{" "}
+                <span className="font-display font-semibold tracking-[-0.045em] text-[#03AFF7] italic">
+                  below.
+                </span>
               </h2>
 
-              <p className="home-cta-reveal mt-4 max-w-[540px] text-[15px] leading-[1.75] text-white/85 sm:text-base">
-                Share your property location and project scope with Davidson
-                Well Drilling, Inc. to schedule an estimate or discuss pump,
-                hydrofracturing, or ground loop requirements.
+              <p className="mt-5 max-w-[440px] text-sm leading-[1.8] text-white/65 sm:text-[15px]">
+                Share your property location and water or geothermal objective.
+                We&apos;ll review the site and outline the right scope.
               </p>
             </div>
 
-            <div className="home-cta-reveal flex flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:col-span-5 lg:justify-end">
-              <Link
-                to="/request-estimate"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-[6px] bg-[#03AFF7] px-6 py-3.5 text-sm font-extrabold text-white transition-colors duration-200 hover:bg-[#008FCB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] sm:w-auto"
-              >
-                <span>Request an Estimate</span>
-                <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
+            <div className="lg:col-span-5 lg:justify-self-end lg:w-full lg:max-w-[340px]">
+              <div className="flex flex-col gap-2.5">
+                <Link
+                  to="/request-estimate"
+                  className="group inline-flex min-h-12 items-center justify-between gap-3 bg-[#03AFF7] px-5 py-3.5 text-[13px] font-extrabold text-[#102A40] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7]"
+                >
+                  Request an estimate
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </Link>
 
-              <a
-                href={companyInfo.phoneHref}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-[6px] border border-white/30 bg-[#142B3D]/80 px-5 py-3.5 text-sm font-bold text-white transition-colors duration-200 hover:border-[#03AFF7] hover:bg-[#142B3D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] sm:w-auto"
-              >
-                <Phone size={16} className="text-[#03AFF7]" aria-hidden="true" />
-                <span className="tabular-nums">{companyInfo.phoneDisplay}</span>
-              </a>
+                <a
+                  href={companyInfo.phoneHref}
+                  className="group inline-flex min-h-12 items-center justify-between gap-3 border border-white/20 px-5 py-3.5 text-[13px] font-bold text-white transition-colors hover:border-[#03AFF7] hover:text-[#8CE0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7]"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <Phone size={15} className="text-[#03AFF7]" aria-hidden="true" />
+                    <span className="tabular-nums">{companyInfo.phoneDisplay}</span>
+                  </span>
+                  <span className="text-[8px] font-extrabold tracking-[0.16em] text-white/35 uppercase">
+                    Call
+                  </span>
+                </a>
+              </div>
+
+              <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-white/45">
+                <MapPin size={13} className="mt-0.5 shrink-0 text-[#03AFF7]/70" aria-hidden="true" />
+                Serving {companyInfo.serviceRegionSummary}
+              </p>
             </div>
+          </div>
+
+          <div className="relative mt-10 grid grid-cols-3 gap-px border-t border-white/15 pt-5 text-[9px] font-extrabold tracking-[0.16em] text-white/40 uppercase sm:text-[10px]">
+            <span>Est. 1973</span>
+            <span className="text-center">Wells · Pumps · Loops</span>
+            <span className="text-right">Two states</span>
           </div>
         </div>
       </div>

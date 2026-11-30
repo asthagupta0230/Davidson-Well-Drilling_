@@ -1,5 +1,4 @@
-import { useRef } from "react";
-import { useGsapContext } from "../../animations/pageAnimations.js";
+import { useEffect, useRef, useState } from "react";
 
 const milestones = [
   {
@@ -34,19 +33,39 @@ const tones = {
 
 export default function CompanyTimeline() {
   const sectionRef = useRef(null);
+  const [revealed, setRevealed] = useState(false);
 
-  useGsapContext(sectionRef, ({ gsap, prefersReducedMotion, scope }) => {
-    if (prefersReducedMotion) return;
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return undefined;
 
-    gsap.from(scope.querySelectorAll(".ledger-item"), {
-      opacity: 0,
-      y: 26,
-      duration: 0.7,
-      stagger: 0.11,
-      ease: "power3.out",
-      scrollTrigger: { trigger: scope, start: "top 80%", once: true },
-    });
-  });
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setRevealed(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setRevealed(true);
+        observer.disconnect();
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    observer.observe(node);
+
+    // Safety net: content is never left hidden if the observer cannot fire.
+    const fallback = window.setTimeout(() => setRevealed(true), 3000);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
+  }, []);
 
   return (
     <section
@@ -74,9 +93,14 @@ export default function CompanyTimeline() {
           {milestones.map((item, index) => (
             <article
               key={item.year}
-              className={`ledger-item group relative flex flex-col justify-between rounded-[8px] border p-4 transition-all duration-300 hover:-translate-y-1 sm:p-5 ${
+              style={{ transitionDelay: `${index * 110}ms` }}
+              className={`ledger-item group relative flex flex-col justify-between rounded-[8px] border p-4 transition-all duration-700 ease-out hover:-translate-y-1 sm:p-5 ${
                 tones[item.tone]
-              } ${index === 1 ? "sm:mt-7" : ""} ${index === 2 ? "sm:mt-14" : ""}`}
+              } ${index === 1 ? "sm:mt-7" : ""} ${index === 2 ? "sm:mt-14" : ""} ${
+                revealed
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-6 opacity-0"
+              }`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span

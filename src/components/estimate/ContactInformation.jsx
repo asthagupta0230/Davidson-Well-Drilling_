@@ -3,71 +3,92 @@ import { companyInfo } from "../../data/navigation.js";
 
 export default function ContactInformation() {
   return (
-    <div className="space-y-8">
-      <div>
-        <span className="text-[10px] font-bold tracking-[0.18em] text-[#008FCB] uppercase">
-          DIRECT CONTACT
-        </span>
-        <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight text-[#102A40]">
-          Speak Directly With Davidson Well Drilling.
-        </h2>
-        <p className="mt-4 text-[15px] leading-[1.8] text-[#142B3D]/80">
-          Share your property location and service requirements using the form,
-          or call our office directly to discuss your well drilling, pump,
-          hydrofracturing, or geothermal project.
-        </p>
-      </div>
-
-      <div className="space-y-5 border-y border-[#102A40]/12 py-7">
-        <div className="flex items-start gap-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#F2F8FC] text-[#008FCB]">
-            <Phone size={18} />
+    <div className="lg:sticky lg:top-28">
+      <div className="overflow-hidden border border-[#102A40]/12 bg-white">
+        <div className="flex items-center justify-between gap-3 border-b border-[#102A40]/10 bg-[#F2F8FC] px-5 py-3">
+          <span className="text-[9px] font-extrabold tracking-[0.2em] text-[#008FCB] uppercase">
+            Direct contact
           </span>
-          <div>
-            <span className="block text-[10px] font-bold tracking-[0.16em] text-[#102A40]/60 uppercase">
-              TELEPHONE
+          <span className="font-mono text-[9px] font-bold text-[#142B3D]/40 tabular-nums">
+            Est. 1973
+          </span>
+        </div>
+
+        <div className="p-5 sm:p-6">
+          <h2 className="font-heading text-[clamp(1.6rem,3vw,2.1rem)] leading-[1.05] font-extrabold tracking-[-0.045em] text-[#102A40]">
+            Speak directly with{" "}
+            <span className="font-display font-semibold text-[#008FCB] italic">
+              the crew.
             </span>
-            <a
-              href={companyInfo.phoneHref}
-              className="mt-1 inline-block font-heading text-xl font-extrabold text-[#102A40] transition-colors hover:text-[#03AFF7]"
+          </h2>
+          <p className="mt-3 text-[13.5px] leading-[1.8] text-[#142B3D]/75">
+            Share your property location and service requirements using the
+            form, or call the office to discuss well drilling, pump work,
+            hydrofracturing, or a geothermal ground loop.
+          </p>
+
+          <a
+            href={companyInfo.phoneHref}
+            className="group mt-6 flex items-center gap-3.5 border-y border-[#102A40]/12 py-4 transition-colors hover:border-[#03AFF7]"
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#03AFF7]/30 bg-[#F2F8FC] text-[#008FCB] transition-colors group-hover:border-[#03AFF7] group-hover:bg-[#03AFF7] group-hover:text-white">
+              <Phone size={17} aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-[8px] font-extrabold tracking-[0.2em] text-[#142B3D]/45 uppercase">
+                Telephone
+              </span>
+              <span className="mt-0.5 block font-heading text-xl font-extrabold text-[#102A40] tabular-nums transition-colors group-hover:text-[#008FCB]">
+                {companyInfo.phoneDisplay}
+              </span>
+            </span>
+          </a>
+
+          <div className="mt-4 flex items-start gap-3.5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#102A40]/10 bg-[#F2F8FC] text-[#008FCB]">
+              <MapPin size={17} aria-hidden="true" />
+            </span>
+            <div>
+              <span className="block text-[8px] font-extrabold tracking-[0.2em] text-[#142B3D]/45 uppercase">
+                Service region
+              </span>
+              <p className="mt-0.5 font-heading text-[13.5px] leading-snug font-extrabold text-[#102A40]">
+                Northeast Georgia &amp; Upstate South Carolina
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden bg-[#0A2233] px-5 py-5 text-white sm:px-6">
+          <div className="home-blueprint-grid pointer-events-none absolute inset-0 opacity-10" aria-hidden="true" />
+          <div className="relative flex items-end justify-between gap-4">
+            <div>
+              <span className="font-mono text-[8px] font-bold tracking-[0.18em] text-[#8CE0FF] uppercase">
+                Borehole reference
+              </span>
+              <p className="mt-1.5 font-heading text-[12.5px] leading-snug font-extrabold text-white/85">
+                Overburden → casing → water-bearing zone
+              </p>
+            </div>
+            <svg
+              viewBox="0 0 96 84"
+              fill="none"
+              className="h-[64px] w-[74px] shrink-0"
+              aria-hidden="true"
             >
-              {companyInfo.phoneDisplay}
-            </a>
-          </div>
-        </div>
-
-        <div className="flex items-start gap-3.5">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#F2F8FC] text-[#008FCB]">
-            <MapPin size={18} />
-          </span>
-          <div>
-            <span className="block text-[10px] font-bold tracking-[0.16em] text-[#102A40]/60 uppercase">
-              SERVICE REGION
-            </span>
-            <p className="mt-1 font-heading text-base font-bold text-[#102A40]">
-              Northeast Georgia &amp; Upstate South Carolina
-            </p>
+              <line x1="0" y1="14" x2="96" y2="14" stroke="#8CE0FF" strokeOpacity=".55" strokeWidth="1.4" />
+              <path d="M48 6 V78" stroke="#03AFF7" strokeWidth="2" strokeDasharray="4 4" />
+              <path d="M48 38 L24 30 M48 54 L72 44" stroke="#03AFF7" strokeOpacity=".65" strokeWidth="1.6" />
+              <rect x="41" y="14" width="14" height="64" stroke="#8CE0FF" strokeOpacity=".4" strokeWidth="1" />
+              <circle cx="48" cy="14" r="3.4" fill="#03AFF7" />
+            </svg>
           </div>
         </div>
       </div>
 
-      {/* Small Technical Borehole Illustration */}
-      <div className="rounded-[12px] bg-[#F2F8FC] p-6">
-        <span className="block text-[10px] font-bold tracking-[0.16em] text-[#008FCB] uppercase">
-          DAVIDSON WELL DRILLING, INC. · EST. 1973
-        </span>
-        <svg
-          viewBox="0 0 360 90"
-          fill="none"
-          className="mt-4 w-full"
-          aria-hidden="true"
-        >
-          <line x1="0" y1="24" x2="360" y2="24" stroke="#102A40" strokeWidth="1.5" />
-          <path d="M180 10 V82" stroke="#03AFF7" strokeWidth="2.5" strokeDasharray="5 4" />
-          <path d="M180 46 L130 38 M180 62 L230 52" stroke="#008FCB" strokeWidth="1.8" />
-          <circle cx="180" cy="24" r="5" fill="#03AFF7" />
-        </svg>
-      </div>
+      <p className="mt-3 text-[10px] leading-relaxed text-[#142B3D]/50">
+        Davidson Well Drilling, Inc. · {companyInfo.serviceRegionSummary}
+      </p>
     </div>
   );
 }

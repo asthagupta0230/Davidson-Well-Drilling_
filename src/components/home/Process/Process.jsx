@@ -1,302 +1,229 @@
 import { useRef, useState } from "react";
-import { Award, ArrowLeft, ArrowRight, MapPin, MessageCircle, Waves } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Check } from "lucide-react";
 import { howWeWorkSteps } from "../../../data/services.js";
-import { useGsapContext } from "../../../animations/pageAnimations.js";
+import { homeMedia } from "../../../data/homeMedia.js";
 
-const reasons = [
+const STEP_LABELS = ["Site & goals", "Scope & method", "Field execution"];
+
+const STEP_POINTS = [
+  ["Property location and access", "Water or geothermal objective"],
+  ["Right service for ground conditions", "Clear estimate before work begins"],
+  ["Drilling and downhole installation", "Wellhead and system commissioning"],
+];
+
+const MACHINERY = [
   {
-    title: "Regional bedrock experience",
-    detail: "Practical familiarity with Northeast Georgia and Upstate South Carolina geology.",
-    Icon: MapPin,
+    code: "M-01",
+    title: "Rig & tooling",
+    note: "Drilling equipment staged for site access.",
+    image: homeMedia.heroRig.src,
+    alt: homeMedia.heroRig.alt,
   },
   {
-    title: "Complete downhole care",
-    detail: "Pumps, drop pipe, hydrofracturing, and geothermal loop sealing.",
-    Icon: Waves,
+    code: "M-02",
+    title: "Downhole systems",
+    note: "Pump, drop pipe and wellhead assembly.",
+    image: homeMedia.introField.src,
+    alt: homeMedia.introField.alt,
   },
   {
-    title: "Direct communication",
-    detail: "Straightforward answers from the first estimate through completion.",
-    Icon: MessageCircle,
-  },
-  {
-    title: "Serving since 1973",
-    detail: "Established experience serving communities across the region.",
-    Icon: Award,
+    code: "M-03",
+    title: "Ground loops",
+    note: "Vertical closed-loop installation.",
+    image: homeMedia.serviceGeothermal.src,
+    alt: homeMedia.serviceGeothermal.alt,
   },
 ];
 
-const processSummaries = [
-  "We learn about your property, location, and water or geothermal goals.",
-  "We shape the scope around your site and the service you need.",
-  "Our crew completes the drilling and installation with care and clear communication.",
-];
-
-const curveNodes = [
-  { x: 150, y: 72 },
-  { x: 450, y: 38 },
-  { x: 750, y: 98 },
-  { x: 1050, y: 58 },
-];
-
-export default function Process({ variant = "home" }) {
+export default function Process() {
   const sectionRef = useRef(null);
-  const [activeReason, setActiveReason] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
-  const isServicesVariant = variant === "services";
-  const sectionId = isServicesVariant ? "services-why-process" : "home-why-process";
-
-  useGsapContext(sectionRef, ({ gsap, prefersReducedMotion, scope }) => {
-    if (prefersReducedMotion) return;
-
-    const wave = scope.querySelector(".why-process-wave-path");
-    const revealItems = scope.querySelectorAll(".why-process-reveal");
-    const trigger = {
-      trigger: scope,
-      start: "top 78%",
-      once: true,
-    };
-
-    const timeline = gsap.timeline({ scrollTrigger: trigger });
-    if (wave) {
-      const length = wave.getTotalLength();
-      timeline.fromTo(
-        wave,
-        { strokeDasharray: length, strokeDashoffset: length },
-        { strokeDashoffset: 0, duration: 1.25, ease: "power2.out" },
-      );
-    }
-
-    if (revealItems.length) {
-      timeline.fromTo(
-        revealItems,
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.55, stagger: 0.07, ease: "power3.out" },
-        wave ? "-=0.55" : 0,
-      );
-    }
-  });
-
-  const changeStep = (nextStep) => {
-    setActiveStep((nextStep + howWeWorkSteps.length) % howWeWorkSteps.length);
-  };
 
   return (
     <section
-      id={sectionId}
+      id="process"
       ref={sectionRef}
-      aria-labelledby={`${sectionId}-title`}
-      className={`relative overflow-hidden py-14 text-[#102A40] sm:py-16 lg:py-20 ${
-        isServicesVariant ? "bg-[#F2F8FC]" : "bg-white"
-      }`}
+      aria-labelledby="process-title"
+      className="relative overflow-hidden bg-[#F2F8FC] py-14 text-[#102A40] sm:py-20 lg:py-24"
     >
-      <div className="pointer-events-none absolute -top-24 right-[-90px] size-[300px] rounded-full border border-[#03AFF7]/10 sm:size-[420px]" />
-      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        <header className="why-process-reveal grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-3 text-[10px] font-extrabold tracking-[0.2em] text-[#008FCB] uppercase sm:text-xs">
+      <div className="home-fine-grid pointer-events-none absolute inset-0 opacity-70" />
+
+      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+        <header className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <span className="inline-flex items-center gap-3 text-[9px] font-extrabold tracking-[0.24em] text-[#008FCB] uppercase sm:text-[10px]">
               <span className="h-px w-7 bg-[#03AFF7]" />
-              Why Davidson &amp; Process
+              03 — Field method
             </span>
             <h2
-              id={`${sectionId}-title`}
-              className="mt-4 max-w-[760px] font-heading text-[clamp(36px,5vw,64px)] font-extrabold leading-[0.98] tracking-[-0.055em] text-[#102A40] [text-wrap:balance]"
+              id="process-title"
+              className="mt-4 max-w-[820px] font-heading text-[clamp(2.2rem,4.6vw,4.1rem)] leading-[0.94] font-extrabold tracking-[-0.06em] text-[#102A40]"
             >
-              Local knowledge. <span className="text-[#008FCB]">A clear way forward.</span>
+              A clear path from
+              <br />
+              first call to{" "}
+              <span className="font-display font-semibold tracking-[-0.045em] text-[#008FCB] italic">
+                commissioning.
+              </span>
             </h2>
           </div>
-          <p className="max-w-[420px] text-sm leading-[1.75] text-[#142B3D]/75 sm:text-base lg:col-span-5 lg:justify-self-end">
-            From the first conversation to field work, know what happens next.
-          </p>
+
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <p className="max-w-[320px] text-sm leading-[1.75] text-[#142B3D]/70">
+              No guesswork between the estimate and the rig. Three steps, one
+              crew, direct answers.
+            </p>
+            <Link
+              to="/request-estimate"
+              className="group mt-4 inline-flex items-center gap-2 border-b border-[#03AFF7] pb-1 text-[10px] font-extrabold tracking-[0.18em] text-[#008FCB] uppercase transition-colors hover:border-[#102A40] hover:text-[#102A40]"
+            >
+              Start a project
+              <ArrowUpRight
+                size={14}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          </div>
         </header>
 
-        <div className="relative mt-7 sm:mt-9">
-          <svg
-            viewBox="0 0 32 420"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute top-0 left-[25px] z-0 h-[420px] w-8 lg:hidden"
-            aria-hidden="true"
-          >
-            <path
-              d="M 16 47 C 2 80 30 120 16 153 S 2 226 16 259 S 30 330 16 365"
-              fill="none"
-              stroke="#03AFF7"
-              strokeOpacity=".42"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeDasharray="5 7"
-            />
-          </svg>
-          <div className="relative hidden lg:block" aria-hidden="true">
-            <svg
-              viewBox="0 0 1200 190"
-              preserveAspectRatio="none"
-              className="absolute inset-x-0 top-0 h-[190px] w-full overflow-visible"
-            >
-              <path
-                d="M 0 112 C 72 112 93 72 150 72 S 390 38 450 38 S 690 98 750 98 S 990 58 1050 58 S 1140 88 1200 88"
-                fill="none"
-                stroke="#03AFF7"
-                strokeOpacity=".72"
-                strokeWidth="3"
-                strokeLinecap="round"
-                className="why-process-wave-path"
-              />
-              {curveNodes.map((node) => (
-                <g key={node.x}>
-                  <path
-                    d={`M ${node.x} ${node.y} V 174`}
-                    stroke="#03AFF7"
-                    strokeOpacity=".32"
-                    strokeWidth="1.5"
-                    strokeDasharray="3 6"
-                  />
-                  <circle cx={node.x} cy={node.y} r="8" fill="#FFFFFF" stroke="#008FCB" strokeWidth="3" />
-                  <circle cx={node.x} cy={node.y} r="3" fill="#03AFF7" />
-                </g>
-              ))}
-            </svg>
-          </div>
-
-          <div className="relative z-10 grid grid-cols-1 gap-3 lg:grid-cols-4 lg:gap-4 lg:pt-[174px]">
-            {reasons.map((reason, index) => {
-              const Icon = reason.Icon;
-              const isActive = activeReason === index;
-
-              return (
-                <button
-                  key={reason.title}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setActiveReason(index)}
-                  className={`why-process-reveal group flex min-h-[94px] items-center gap-4 rounded-2xl border p-4 text-left transition duration-300 sm:p-5 ${
-                    isActive
-                      ? "border-[#008FCB]/35 bg-white shadow-[0_16px_45px_rgba(16,42,64,.08)]"
-                      : "border-[#102A40]/8 bg-white/65 hover:-translate-y-1 hover:border-[#03AFF7]/45 hover:bg-white"
+        <div className="mt-9 grid grid-cols-1 gap-3 sm:mt-10 lg:grid-cols-3 lg:items-start lg:gap-4">
+          {howWeWorkSteps.map((step, index) => {
+            const isActive = activeStep === index;
+            return (
+              <button
+                key={step.number}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveStep(index)}
+                onMouseEnter={() => setActiveStep(index)}
+                className={`group relative overflow-hidden border p-5 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] sm:p-6 ${
+                  index === 1 ? "lg:mt-7" : ""
+                } ${index === 2 ? "lg:mt-14" : ""} ${
+                  isActive
+                    ? "border-transparent bg-[#102A40] text-white shadow-[0_24px_50px_-24px_rgba(16,42,64,.55)]"
+                    : "border-[#102A40]/12 bg-white/85 text-[#102A40] hover:border-[#03AFF7]/50 hover:bg-white"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-0 left-0 h-px w-full transition-colors ${
+                    isActive ? "bg-[#03AFF7]" : "bg-transparent"
                   }`}
-                >
+                />
+
+                <div className="flex items-start justify-between gap-4">
                   <span
-                    className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors ${
-                      isActive ? "bg-[#008FCB] text-white" : "bg-[#F2F8FC] text-[#008FCB] group-hover:bg-[#03AFF7]/10"
+                    className={`font-heading text-[2.9rem] leading-none font-extrabold tracking-[-0.07em] tabular-nums sm:text-[3.4rem] ${
+                      isActive ? "text-[#03AFF7]" : "text-[#102A40]/15"
                     }`}
                   >
-                    <Icon size={19} strokeWidth={2} />
+                    {step.number}
                   </span>
-                  <span>
-                    <span className="mb-1 block text-[9px] font-extrabold tracking-[0.16em] text-[#03AFF7] uppercase">
-                      0{index + 1}
-                    </span>
-                    <span className="block font-heading text-sm font-extrabold leading-snug text-[#102A40] sm:text-[15px]">
-                      {reason.title}
-                    </span>
+                  <span
+                    className={`mt-1 text-[8px] font-extrabold tracking-[0.18em] uppercase ${
+                      isActive ? "text-[#8CE0FF]" : "text-[#142B3D]/40"
+                    }`}
+                  >
+                    {STEP_LABELS[index]}
                   </span>
-                </button>
-              );
-            })}
-          </div>
+                </div>
 
-          <div
-            className="why-process-reveal mt-4 flex min-h-[52px] items-center gap-3 border-l-2 border-[#03AFF7] pl-4 text-sm leading-relaxed text-[#142B3D]/75 sm:ml-1 sm:pl-5"
-            aria-live="polite"
-          >
-            <span className="font-heading text-xs font-extrabold tracking-[0.12em] text-[#008FCB]">
-              0{activeReason + 1}
-            </span>
-            <p>{reasons[activeReason].detail}</p>
-          </div>
+                <h3
+                  className={`mt-5 font-heading text-lg leading-tight font-extrabold tracking-[-0.03em] sm:text-xl ${
+                    isActive ? "text-white" : "text-[#102A40]"
+                  }`}
+                >
+                  {step.title}
+                </h3>
+                <p
+                  className={`mt-2 text-xs leading-[1.7] sm:text-[13px] ${
+                    isActive ? "text-white/65" : "text-[#142B3D]/65"
+                  }`}
+                >
+                  {step.description}
+                </p>
+
+                <div
+                  className={`grid transition-all duration-500 ease-out ${
+                    isActive
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <ul className="mt-4 space-y-2 border-t border-white/15 pt-4">
+                      {STEP_POINTS[index].map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2 text-[11px] leading-snug text-white/70"
+                        >
+                          <Check
+                            size={13}
+                            className="mt-0.5 shrink-0 text-[#03AFF7]"
+                            aria-hidden="true"
+                          />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <span
+                  className={`mt-5 flex items-center justify-between border-t pt-3 text-[8px] font-extrabold tracking-[0.18em] uppercase ${
+                    isActive
+                      ? "border-white/15 text-[#8CE0FF]"
+                      : "border-[#102A40]/10 text-[#142B3D]/35"
+                  }`}
+                >
+                  Step {step.number} / 03
+                  <span className="font-mono">{isActive ? "Active" : "View"}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="why-process-reveal mt-10 overflow-hidden rounded-[18px] bg-[#102A40] text-white shadow-[0_24px_70px_rgba(16,42,64,.13)] sm:mt-12 sm:rounded-[22px]">
-          <div className="grid lg:grid-cols-12">
-            <div className="relative overflow-hidden bg-[#142B3D] p-5 sm:p-7 lg:col-span-4 lg:p-8">
-              <div className="pointer-events-none absolute -right-16 -bottom-24 size-64 rounded-full border border-[#03AFF7]/20 shadow-[0_0_0_28px_rgba(3,175,247,.035),0_0_0_58px_rgba(3,175,247,.025)]" />
-              <span className="relative text-[10px] font-extrabold tracking-[0.2em] text-[#03AFF7] uppercase">
-                How we work
-              </span>
-              <h3 className="relative mt-3 max-w-[340px] font-heading text-[clamp(27px,3vw,38px)] font-extrabold leading-[1.05] tracking-[-0.04em]">
-                Three clear steps. No guesswork.
-              </h3>
-              <p className="relative mt-4 max-w-[360px] text-sm leading-[1.7] text-white/70">
-                A straightforward path from understanding the site to completing the work.
-              </p>
-            </div>
+        {/* Machinery strip */}
+        <div className="mt-10 sm:mt-12">
+          <div className="flex items-end justify-between gap-4 border-b border-[#102A40]/12 pb-3">
+            <span className="text-[9px] font-extrabold tracking-[0.2em] text-[#008FCB] uppercase">
+              Equipment &amp; field tooling
+            </span>
+            <span className="hidden font-mono text-[9px] font-bold tracking-[0.12em] text-[#142B3D]/40 uppercase sm:block">
+              Rig · Downhole · Loops
+            </span>
+          </div>
 
-            <div className="p-5 sm:p-7 lg:col-span-8 lg:p-8">
-              <div className="relative grid grid-cols-3 gap-2 sm:gap-4" aria-label="Project process steps">
-                <span className="pointer-events-none absolute top-5 right-[15%] left-[15%] z-0 h-px bg-white/20 sm:top-6" aria-hidden="true">
-                  <span
-                    className="block h-full bg-[#03AFF7] transition-[width] duration-500"
-                    style={{ width: `${(activeStep / (howWeWorkSteps.length - 1)) * 100}%` }}
-                  />
-                </span>
-                {howWeWorkSteps.map((step, index) => {
-                  const isActive = activeStep === index;
-
-                  return (
-                    <button
-                      key={step.number}
-                      type="button"
-                      aria-pressed={isActive}
-                      onClick={() => setActiveStep(index)}
-                      className="group relative z-10 flex min-w-0 flex-col items-start gap-2 text-left"
-                    >
-                      <span
-                        className={`flex size-10 items-center justify-center rounded-full border font-heading text-xs font-extrabold transition duration-300 sm:size-12 sm:text-sm ${
-                          isActive
-                            ? "border-[#03AFF7] bg-[#03AFF7] text-[#102A40] shadow-[0_0_0_6px_rgba(3,175,247,.12)]"
-                            : "border-white/25 bg-white/5 text-white group-hover:border-[#03AFF7] group-hover:text-[#8CE0FF]"
-                        }`}
-                      >
-                        {step.number}
-                      </span>
-                      <span className={`text-[10px] font-extrabold leading-snug sm:text-xs ${isActive ? "text-white" : "text-white/55 group-hover:text-white/85"}`}>
-                        {index === 0 ? "Understand" : index === 1 ? "Plan" : "Execute"}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="mt-7 min-h-[145px] border-t border-white/15 pt-6 sm:mt-9 sm:pt-7" aria-live="polite">
-                <span className="text-[9px] font-extrabold tracking-[0.18em] text-[#03AFF7] uppercase">
-                  Step {howWeWorkSteps[activeStep].number} / 03
-                </span>
-                <h4 className="mt-2 font-heading text-xl font-extrabold sm:text-2xl">
-                  {howWeWorkSteps[activeStep].title}
-                </h4>
-                <p className="mt-2 max-w-[620px] text-sm leading-[1.75] text-white/70 sm:text-[15px]">
-                  {processSummaries[activeStep]}
-                </p>
-                <div className="mt-5 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => changeStep(activeStep - 1)}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/20 px-4 text-xs font-bold text-white/80 transition hover:border-white/50 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7]"
-                    aria-label="Previous process step"
-                  >
-                    <ArrowLeft size={15} />
-                    <span className="hidden sm:inline">Previous</span>
-                  </button>
-                  <div className="flex gap-1.5" aria-hidden="true">
-                    {howWeWorkSteps.map((step, index) => (
-                      <span
-                        key={step.number}
-                        className={`h-1 rounded-full transition-all ${index === activeStep ? "w-8 bg-[#03AFF7]" : "w-3 bg-white/25"}`}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => changeStep(activeStep + 1)}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#03AFF7] px-4 text-xs font-extrabold text-[#102A40] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    aria-label="Next process step"
-                  >
-                    <span className="hidden sm:inline">Next</span>
-                    <ArrowRight size={15} />
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {MACHINERY.map((item) => (
+              <figure
+                key={item.code}
+                className="group relative overflow-hidden rounded-[4px] bg-[#102A40]"
+              >
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(16,42,64,.92)_0%,rgba(16,42,64,.2)_46%,transparent_70%)]" />
+                <figcaption className="absolute inset-x-0 bottom-0 p-4">
+                  <span className="font-mono text-[8px] font-bold tracking-[0.16em] text-[#8CE0FF]">
+                    {item.code}
+                  </span>
+                  <p className="mt-1 font-heading text-sm font-extrabold tracking-[-0.02em] text-white sm:text-[15px]">
+                    {item.title}
+                  </p>
+                  <p className="mt-0.5 text-[10px] leading-relaxed text-white/55">
+                    {item.note}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </div>

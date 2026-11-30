@@ -14,16 +14,16 @@ const categories = [
 ];
 
 function tileLayout(index, total) {
-  if (total === 1) return "col-span-2 sm:col-span-6 sm:row-span-2";
+  if (total === 1) return "col-span-2 aspect-[16/10] md:col-span-6 md:row-span-2 md:aspect-auto";
   if (total === 4) {
     return [
-      "col-span-2 sm:col-span-5 sm:row-span-2",
-      "col-span-1 sm:col-span-4",
-      "col-span-1 sm:col-span-3",
-      "col-span-2 sm:col-span-7",
+      "col-span-2 aspect-[16/10] md:col-span-6 md:row-span-2 md:aspect-auto",
+      "col-span-1 aspect-[3/4] sm:aspect-[4/5] md:col-span-3 md:row-span-1 md:aspect-auto",
+      "col-span-1 aspect-[3/4] sm:aspect-[4/5] md:col-span-3 md:row-span-1 md:aspect-auto",
+      "col-span-2 aspect-[16/10] sm:aspect-[16/9] md:col-span-6 md:row-span-1 md:aspect-auto",
     ][index];
   }
-  return "col-span-2 sm:col-span-4 sm:row-span-2";
+  return "col-span-2 aspect-[16/10] md:col-span-4 md:row-span-2 md:aspect-auto";
 }
 
 export default function ProjectGallery() {
@@ -141,7 +141,7 @@ export default function ProjectGallery() {
         </div>
 
         {/* Mosaic of small tiles with varied shapes */}
-        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:auto-rows-[150px] sm:grid-cols-12 sm:gap-3 lg:auto-rows-[176px]">
+        <div className="mt-4 grid grid-cols-2 items-stretch gap-2.5 sm:gap-3 md:auto-rows-[190px] md:grid-cols-12 lg:auto-rows-[200px]">
           {filteredItems.map((item, index) => (
             <ProjectImage
               key={item.id}
@@ -153,7 +153,7 @@ export default function ProjectGallery() {
           ))}
 
           {singleItem && (
-            <div className="work-detail-panel col-span-2 flex flex-col justify-between rounded-[6px] border border-[#102A40]/10 bg-[#F2F8FC] p-5 sm:col-span-6 sm:row-span-2">
+            <div className="work-detail-panel col-span-2 flex flex-col justify-between rounded-[6px] border border-[#102A40]/10 bg-[#F2F8FC] p-5 md:col-span-6 md:row-span-2">
               <div>
                 <span className="text-[9px] font-extrabold tracking-[0.18em] text-[#008FCB] uppercase">
                   {singleItem.category}

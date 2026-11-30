@@ -4,42 +4,50 @@ import { ArrowUpRight, Droplets } from "lucide-react";
 import { homeMedia } from "../../../data/homeMedia.js";
 import { useGsapContext } from "../../../animations/pageAnimations.js";
 
-const CORE_SERVICES = [
+const SERVICES = [
   {
     number: "01",
-    discipline: "Fresh Water Supply",
+    discipline: "Fresh water supply",
     title: "Water Well Drilling",
+    summary:
+      "Borehole drilling, casing, and wellhead completion planned around the property and local ground conditions.",
+    spec: "Borehole & casing",
     to: "/services#water-well-drilling",
     image: homeMedia.serviceWellDrilling.src,
     alt: homeMedia.serviceWellDrilling.alt,
-    depthLabel: "Borehole & Casing",
   },
   {
     number: "02",
-    discipline: "Yield Enhancement",
+    discipline: "Yield enhancement",
     title: "Hydrofracturing",
+    summary:
+      "Controlled downhole pressure to open natural bedrock fractures in low-producing wells.",
+    spec: "Fracture stimulation",
     to: "/services#hydrofracturing",
     image: homeMedia.serviceHydrofracturing.src,
     alt: homeMedia.serviceHydrofracturing.alt,
-    depthLabel: "Rock Fissure Flow",
   },
   {
     number: "03",
-    discipline: "Thermal Exchange",
-    title: "Geothermal Solutions",
+    discipline: "Thermal exchange",
+    title: "Geothermal Loops",
+    summary:
+      "Vertical closed-loop drilling and downhole installation for stable subsurface heat exchange.",
+    spec: "Vertical closed loop",
     to: "/services#geothermal-ground-loop-system",
     image: homeMedia.serviceGeothermal.src,
     alt: homeMedia.serviceGeothermal.alt,
-    depthLabel: "Vertical Closed Loop",
   },
   {
     number: "04",
-    discipline: "Submersible Systems",
+    discipline: "Submersible systems",
     title: "Pump & Downhole Service",
+    summary:
+      "Pump installation, drop pipe, and service work for dependable well water delivery.",
+    spec: "Downhole assembly",
     to: "/services#downhole-installation",
     image: homeMedia.introField.src,
     alt: homeMedia.introField.alt,
-    depthLabel: "Downhole Assembly",
   },
 ];
 
@@ -48,61 +56,23 @@ export default function ServicesShowcase() {
   const stageImageRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [failedImages, setFailedImages] = useState({});
+  const [failed, setFailed] = useState({});
 
-  const activeService = CORE_SERVICES[activeIndex];
+  const active = SERVICES[activeIndex];
 
-  // Auto-cycle showcase gently unless user interacts or prefers reduced motion
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
+    const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion || isPaused) return undefined;
+    if (reduced || isPaused) return undefined;
 
     const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % CORE_SERVICES.length);
-    }, 3800);
+      setActiveIndex((prev) => (prev + 1) % SERVICES.length);
+    }, 5200);
 
     return () => window.clearInterval(timer);
   }, [isPaused]);
 
-  // Entrance & ambient orbital ring choreography
-  useGsapContext(sectionRef, ({ gsap, prefersReducedMotion, scope }) => {
-    if (prefersReducedMotion) return;
-
-    gsap.from(".core-srv-row", {
-      opacity: 0,
-      y: 18,
-      duration: 0.6,
-      stagger: 0.08,
-      ease: "power3.out",
-      immediateRender: false,
-      clearProps: "transform,opacity",
-      scrollTrigger: {
-        trigger: scope,
-        start: "top 84%",
-        once: true,
-      },
-    });
-
-    gsap.to(".core-orbital-ring", {
-      rotation: 360,
-      duration: 32,
-      repeat: -1,
-      ease: "none",
-      transformOrigin: "50% 50%",
-    });
-
-    gsap.to(".core-stage-float", {
-      y: -6,
-      duration: 2.8,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-    });
-  });
-
-  // Smooth compositor-only transition when active specimen changes
   useGsapContext(
     stageImageRef,
     ({ gsap, prefersReducedMotion }) => {
@@ -110,12 +80,11 @@ export default function ServicesShowcase() {
 
       gsap.fromTo(
         stageImageRef.current,
-        { opacity: 0.4, scale: 1.08, y: 10 },
+        { opacity: 0.25, scale: 1.06 },
         {
           opacity: 1,
           scale: 1,
-          y: 0,
-          duration: 0.45,
+          duration: 0.6,
           ease: "power3.out",
           clearProps: "transform,opacity",
         }
@@ -124,231 +93,218 @@ export default function ServicesShowcase() {
     [activeIndex]
   );
 
-  const markImageFailed = (num) => {
-    setFailedImages((prev) => ({ ...prev, [num]: true }));
-  };
-
   return (
     <section
       ref={sectionRef}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative overflow-hidden bg-[#102A40] py-12 text-white sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-[#102A40] py-14 text-white sm:py-20 lg:py-24"
+      aria-labelledby="capabilities-title"
     >
-      {/* Subtle architectural subsurface grid */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(3,175,247,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(3,175,247,0.12)_1px,transparent_1px)] [background-size:64px_64px]"
-      />
+      <div className="home-blueprint-grid pointer-events-none absolute inset-0 opacity-[0.14]" />
+      <div className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full border border-[#03AFF7]/15" />
+      <div className="pointer-events-none absolute -top-24 -right-24 size-[340px] rounded-full border border-[#03AFF7]/10" />
 
-      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        {/* Clean Editorial Header (Zero verbose paragraph) */}
-        <div className="flex flex-col items-start justify-between gap-5 border-b border-white/12 pb-8 sm:flex-row sm:items-end">
-          <div>
-            <span className="text-xs font-bold tracking-[0.14em] text-[#03AFF7] uppercase">
-              Core Services
+      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+        <header className="grid gap-6 border-b border-white/15 pb-7 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <span className="inline-flex items-center gap-3 text-[9px] font-extrabold tracking-[0.24em] text-[#03AFF7] uppercase sm:text-[10px]">
+              <span className="h-px w-7 bg-[#03AFF7]" />
+              02 — Core capabilities
             </span>
-            <h2 className="mt-2.5 font-heading text-[clamp(1.85rem,3.6vw,2.9rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-white [text-wrap:balance]">
-              Precision Subsurface Disciplines.
+            <h2
+              id="capabilities-title"
+              className="mt-4 max-w-[820px] font-heading text-[clamp(2.2rem,4.8vw,4.3rem)] leading-[0.94] font-extrabold tracking-[-0.06em] text-white"
+            >
+              Four disciplines.
+              <br />
+              One{" "}
+              <span className="font-display font-semibold tracking-[-0.045em] text-[#8CE0FF] italic">
+                field standard.
+              </span>
             </h2>
           </div>
 
-          <Link
-            to="/services"
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap border-b-2 border-[#03AFF7] pb-1.5 text-sm font-bold text-[#8CE0FF] transition-colors hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#03AFF7]"
-          >
-            <span>View All Services</span>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <p className="max-w-[330px] text-sm leading-[1.75] text-white/60">
+              Everything below the surface — drilled, installed, and serviced by
+              one regional crew.
+            </p>
+            <Link
+              to="/services"
+              className="group mt-4 inline-flex items-center gap-2 border-b border-[#03AFF7]/60 pb-1 text-[10px] font-extrabold tracking-[0.18em] text-[#8CE0FF] uppercase transition-colors hover:border-white hover:text-white"
+            >
+              All services
+              <ArrowUpRight
+                size={14}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          </div>
+        </header>
 
-        {/* Asymmetric Split: Kinetic Index + Compact Animated Specimen Stage */}
-        <div className="mt-7 grid grid-cols-1 items-center gap-7 lg:mt-9 lg:grid-cols-12 lg:gap-10">
-          {/* Left 7 Cols: Interactive Editorial Service Rows with Compact Animated Thumbnails */}
-          <div className="divide-y divide-white/12 border-b border-white/12 lg:col-span-7">
-            {CORE_SERVICES.map((item, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <Link
-                  key={item.number}
-                  to={item.to}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onFocus={() => setActiveIndex(idx)}
-                  className={`core-srv-row group flex items-center justify-between gap-3 py-4 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] sm:gap-5 sm:py-5 ${
-                    isActive ? "text-white" : "text-white/75 hover:text-white"
-                  }`}
-                >
-                  <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-5">
-                    {/* Tabular Index */}
-                    <span
-                      className={`w-7 shrink-0 font-mono text-xs font-bold tabular-nums transition-colors duration-200 sm:text-sm ${
-                        isActive ? "text-[#03AFF7]" : "text-white/40 group-hover:text-[#03AFF7]"
-                      }`}
-                    >
-                      {item.number}
-                    </span>
-
-                    {/* Compact Animated Thumbnail */}
-                    <div
-                      className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-[8px] border transition-all duration-300 ease-out sm:h-14 sm:w-20 ${
-                        isActive
-                          ? "scale-105 border-[#03AFF7] shadow-[0_10px_24px_-8px_rgba(3,175,247,0.45)]"
-                          : "border-white/15 opacity-75 group-hover:scale-105 group-hover:border-[#03AFF7]/60 group-hover:opacity-100"
-                      }`}
-                    >
-                      {!failedImages[item.number] ? (
-                        <img
-                          src={item.image}
-                          alt={item.alt}
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                          onError={() => markImageFailed(item.number)}
-                          className={`h-full w-full object-cover object-center transition-transform duration-500 ease-out ${
-                            isActive ? "scale-110" : "group-hover:scale-105"
-                          }`}
-                        />
-                      ) : (
-                        <div className="grid h-full w-full place-items-center bg-[#142B3D] text-[#03AFF7]">
-                          <Droplets size={16} aria-hidden="true" />
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Title & Short Discipline Label (No detailed descriptions) */}
-                    <div className="min-w-0">
-                      <span className="block truncate text-[11px] font-semibold tracking-[0.08em] text-[#8CE0FF]/85">
-                        {item.discipline}
-                      </span>
-                      <h3
-                        className={`mt-0.5 truncate font-heading text-lg font-extrabold tracking-[-0.02em] transition-transform duration-200 sm:text-2xl ${
-                          isActive
-                            ? "translate-x-1 text-white"
-                            : "group-hover:translate-x-1 group-hover:text-white"
-                        }`}
-                      >
-                        {item.title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Interactive Arrow */}
-                  <span
-                    aria-hidden="true"
-                    className={`grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-200 sm:size-10 ${
-                      isActive
-                        ? "border-[#03AFF7] bg-[#03AFF7] text-[#102A40]"
-                        : "border-white/15 bg-white/5 text-white/75 group-hover:border-[#03AFF7] group-hover:bg-[#03AFF7] group-hover:text-[#102A40]"
+        <div className="mt-7 grid grid-cols-1 gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-10">
+          {/* Interactive index */}
+          <div className="lg:col-span-7">
+            <div className="border-t border-white/15">
+              {SERVICES.map((service, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <Link
+                    key={service.number}
+                    to={service.to}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onFocus={() => setActiveIndex(index)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`group relative block border-b border-white/15 py-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] sm:py-5 ${
+                      isActive ? "text-white" : "text-white/60 hover:text-white"
                     }`}
                   >
-                    <ArrowUpRight
-                      size={16}
-                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-y-0 left-0 w-px bg-[#03AFF7] transition-opacity duration-300 ${
+                        isActive ? "opacity-100" : "opacity-0"
+                      }`}
                     />
-                  </span>
-                </Link>
-              );
-            })}
+                    <div className="flex items-start gap-4 pl-0 sm:gap-6 sm:pl-5">
+                      <span
+                        className={`mt-1 font-mono text-[10px] font-bold tabular-nums transition-colors sm:text-xs ${
+                          isActive ? "text-[#03AFF7]" : "text-white/35"
+                        }`}
+                      >
+                        {service.number}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                          <h3
+                            className={`font-heading text-[clamp(1.35rem,2.4vw,2rem)] leading-none font-extrabold tracking-[-0.04em] transition-transform duration-300 ${
+                              isActive ? "translate-x-1 text-white" : ""
+                            }`}
+                          >
+                            {service.title}
+                          </h3>
+                          <span className="text-[8px] font-extrabold tracking-[0.18em] text-white/40 uppercase sm:text-[9px]">
+                            {service.discipline}
+                          </span>
+                        </div>
+
+                        <div
+                          className={`grid transition-all duration-500 ease-out ${
+                            isActive
+                              ? "grid-rows-[1fr] opacity-100"
+                              : "grid-rows-[0fr] opacity-0"
+                          }`}
+                        >
+                          <div className="overflow-hidden">
+                            <p className="mt-2 max-w-[420px] text-xs leading-relaxed text-white/55 sm:text-[13px]">
+                              {service.summary}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className={`mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border transition-colors sm:size-9 ${
+                          isActive
+                            ? "border-[#03AFF7] bg-[#03AFF7] text-[#102A40]"
+                            : "border-white/20 text-white/50 group-hover:border-[#03AFF7]/60 group-hover:text-[#8CE0FF]"
+                        }`}
+                      >
+                        <ArrowUpRight size={14} />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 flex items-center gap-2" role="tablist" aria-label="Select a capability preview">
+              {SERVICES.map((service, index) => (
+                <button
+                  key={service.number}
+                  type="button"
+                  role="tab"
+                  aria-selected={index === activeIndex}
+                  aria-label={`Preview ${service.title}`}
+                  onClick={() => setActiveIndex(index)}
+                  className={`h-[3px] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#03AFF7] ${
+                    index === activeIndex
+                      ? "w-10 bg-[#03AFF7]"
+                      : "w-4 bg-white/20 hover:bg-white/40"
+                  }`}
+                />
+              ))}
+              <span className="ml-auto font-mono text-[9px] tracking-[0.12em] text-white/35 tabular-nums">
+                {active.number} / 04
+              </span>
+            </div>
           </div>
 
-          {/* Right 5 Cols: Kinetic Subsurface Specimen Stage (Compact Framed Image + Orbital Motion) */}
-          <div className="flex flex-col items-center lg:col-span-5">
-            <div className="relative flex w-full max-w-[380px] flex-col items-center justify-center rounded-[16px] border border-white/12 bg-[#142B3D]/90 p-6 sm:p-8">
-              {/* Animated Concentric Borehole Target Rings */}
-              <svg
-                viewBox="0 0 320 260"
-                fill="none"
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
-              >
-                <g className="core-orbital-ring">
-                  <circle
-                    cx="160"
-                    cy="118"
-                    r="102"
-                    stroke="#03AFF7"
-                    strokeOpacity="0.25"
-                    strokeWidth="1"
-                    strokeDasharray="6 8"
-                  />
-                  <circle
-                    cx="160"
-                    cy="118"
-                    r="78"
-                    stroke="#8CE0FF"
-                    strokeOpacity="0.18"
-                    strokeWidth="1"
-                  />
-                </g>
-              </svg>
+          {/* Stage */}
+          <div className="lg:col-span-5">
+            <div className="relative">
+              <div className="pointer-events-none absolute -top-5 -left-4 z-10 hidden font-heading text-[7rem] leading-none font-extrabold tracking-[-0.08em] text-transparent [-webkit-text-stroke:1px_rgba(3,175,247,0.28)] sm:block">
+                {active.number}
+              </div>
 
-              {/* Compact Floating Specimen Image */}
               <Link
-                to={activeService.to}
-                aria-label={`Explore ${activeService.title}`}
-                className="core-stage-float group relative z-10 block w-full max-w-[260px] overflow-hidden rounded-[12px] border border-[#03AFF7]/50 bg-[#102A40] p-1.5 shadow-[0_24px_48px_-18px_rgba(0,0,0,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#03AFF7]"
+                to={active.to}
+                aria-label={`Explore ${active.title}`}
+                className="group relative block overflow-hidden rounded-[4px] border border-white/15 bg-[#142B3D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#03AFF7]"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[8px] bg-[#102A40]">
-                  {!failedImages[activeService.number] ? (
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  {!failed[active.number] ? (
                     <img
                       ref={stageImageRef}
-                      src={activeService.image}
-                      alt={activeService.alt}
-                      referrerPolicy="no-referrer"
-                      onError={() => markImageFailed(activeService.number)}
-                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                      src={active.image}
+                      alt={active.alt}
+                      decoding="async"
+                      onError={() =>
+                        setFailed((prev) => ({ ...prev, [active.number]: true }))
+                      }
+                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[linear-gradient(135deg,#102A40,#008FCB)] p-4 text-center text-white">
-                      <Droplets size={24} className="text-[#03AFF7]" aria-hidden="true" />
-                      <span className="text-xs font-bold">{activeService.title}</span>
+                    <div className="grid h-full w-full place-items-center bg-[linear-gradient(135deg,#142B3D,#008FCB)]">
+                      <Droplets size={30} className="text-[#03AFF7]" aria-hidden="true" />
                     </div>
                   )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102A40]/70 via-transparent to-transparent" />
-                  <div className="pointer-events-none absolute inset-x-3 bottom-2.5 flex items-center justify-between text-[11px] font-semibold text-white">
-                    <span>{activeService.depthLabel}</span>
-                    <span className="font-mono tabular-nums text-[#8CE0FF]">
-                      {activeService.number} / 04
+                  <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(16,42,64,.9)_0%,transparent_50%)]" />
+
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
+                    <div>
+                      <span className="text-[8px] font-extrabold tracking-[0.2em] text-[#8CE0FF] uppercase">
+                        {active.spec}
+                      </span>
+                      <p className="mt-1 font-heading text-lg leading-tight font-extrabold tracking-[-0.03em] text-white">
+                        {active.title}
+                      </p>
+                    </div>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[#03AFF7] text-[#102A40]">
+                      <ArrowUpRight size={16} aria-hidden="true" />
                     </span>
                   </div>
+                </div>
+
+                <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-[#0C2233]/70 text-center">
+                  {["Drill", "Install", "Service"].map((step) => (
+                    <span
+                      key={step}
+                      className="px-2 py-2.5 text-[8px] font-extrabold tracking-[0.18em] text-white/45 uppercase"
+                    >
+                      {step}
+                    </span>
+                  ))}
                 </div>
               </Link>
 
-              {/* Stage Selector Dots & Active Label */}
-              <div className="relative z-10 mt-6 flex w-full items-center justify-between border-t border-white/10 pt-4">
-                <div className="min-w-0">
-                  <span className="block truncate font-heading text-sm font-extrabold text-white">
-                    {activeService.title}
-                  </span>
-                  <span className="text-xs text-[#8CE0FF]/80">
-                    {activeService.discipline}
-                  </span>
-                </div>
-
-                <div
-                  className="flex items-center gap-1.5"
-                  role="tablist"
-                  aria-label="Select core service preview"
-                >
-                  {CORE_SERVICES.map((srv, idx) => {
-                    const selected = idx === activeIndex;
-                    return (
-                      <button
-                        key={srv.number}
-                        type="button"
-                        role="tab"
-                        aria-selected={selected}
-                        aria-label={`Preview ${srv.title}`}
-                        onClick={() => setActiveIndex(idx)}
-                        className={`h-2 rounded-full transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] ${
-                          selected
-                            ? "w-6 bg-[#03AFF7]"
-                            : "w-2 bg-white/30 hover:bg-white/60"
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
-              </div>
+              <p className="mt-3 flex items-center gap-2 text-[9px] font-bold tracking-[0.14em] text-white/35 uppercase">
+                <span className="size-1 rounded-full bg-[#03AFF7]" />
+                Regional field work · {active.discipline}
+              </p>
             </div>
           </div>
         </div>

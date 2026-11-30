@@ -4,6 +4,7 @@ import TrustStrip from "../components/home/TrustStrip/TrustStrip.jsx";
 import Introduction from "../components/home/Introduction/Introduction.jsx";
 import ServicesShowcase from "../components/home/ServicesShowcase/ServicesShowcase.jsx";
 import Process from "../components/home/Process/Process.jsx";
+import WorkPreview from "../components/home/WorkPreview/WorkPreview.jsx";
 import FAQPreview from "../components/home/FAQPreview/FAQPreview.jsx";
 import FinalCTA from "../components/home/FinalCTA/FinalCTA.jsx";
 import Footer from "../components/common/Footer.jsx";
@@ -22,6 +23,7 @@ export default function Home() {
         <Introduction />
         <ServicesShowcase />
         <Process />
+        <WorkPreview />
         <FAQPreview />
         <FinalCTA />
       </main>

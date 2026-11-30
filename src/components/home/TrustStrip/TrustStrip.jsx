@@ -1,68 +1,93 @@
 import { Link } from "react-router-dom";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { companyInfo } from "../../../data/navigation.js";
+import AnimatedNumber from "./AnimatedNumber.jsx";
+
+const STATS = [
+  {
+    value: 50,
+    suffix: "+",
+    label: "Years in the field",
+    note: `Continuously serving since ${companyInfo.established}.`,
+  },
+  {
+    value: 2,
+    pad: 2,
+    label: "States covered",
+    note: "Northeast Georgia & Upstate South Carolina.",
+  },
+  {
+    value: 7,
+    pad: 2,
+    label: "Service lines",
+    note: "Wells, pumps, fracture work & geothermal loops.",
+  },
+  {
+    value: 1973,
+    label: "Year established",
+    note: "Independent, locally operated, field-led.",
+  },
+];
 
 export default function TrustStrip() {
   return (
     <section
-      aria-label="Company overview"
-      className="border-b border-[#102A40]/10 bg-[#F2F8FC] text-[#102A40]"
+      id="credentials"
+      aria-label="Company credentials"
+      className="relative border-b border-[#102A40]/10 bg-white text-[#102A40]"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="border-b border-[#102A40]/10 py-5 sm:border-r sm:pr-6 lg:border-b-0 lg:py-6">
-            <p className="text-[11px] font-bold tracking-[0.14em] text-[#008FCB] uppercase">
-              Established
-            </p>
-            <p className="mt-1.5 font-heading text-xl font-extrabold tabular-nums text-[#102A40]">
-              Since {companyInfo.established}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#142B3D]/75">
-              Serving residential and commercial property owners for over five decades.
-            </p>
-          </div>
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
+          {STATS.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={`relative border-[#102A40]/10 px-4 py-6 sm:px-6 sm:py-8 lg:px-7 ${
+                index % 2 === 1 ? "border-l" : ""
+              } ${index >= 2 ? "border-t lg:border-t-0" : ""} ${
+                index > 0 ? "lg:border-l" : ""
+              }`}
+            >
+              <div className="flex items-center justify-between text-[8px] font-extrabold tracking-[0.22em] text-[#142B3D]/40 uppercase">
+                <span>0{index + 1}</span>
+                <span aria-hidden="true" className="h-px w-6 bg-[#03AFF7]/50" />
+              </div>
+              <p className="mt-4 font-heading text-[clamp(2rem,3.4vw,3.1rem)] leading-none font-extrabold tracking-[-0.06em] text-[#102A40]">
+                <AnimatedNumber value={stat.value} pad={stat.pad} />
+                {stat.suffix && (
+                  <span className="text-[#03AFF7]">{stat.suffix}</span>
+                )}
+              </p>
+              <p className="mt-2 text-[10px] font-extrabold tracking-[0.16em] text-[#102A40] uppercase sm:text-[11px]">
+                {stat.label}
+              </p>
+              <p className="mt-1.5 max-w-[220px] text-[11px] leading-relaxed text-[#142B3D]/65 sm:text-xs">
+                {stat.note}
+              </p>
+            </div>
+          ))}
+        </div>
 
-          <div className="border-b border-[#102A40]/10 py-5 sm:pl-6 lg:border-b-0 lg:border-r lg:px-6 lg:py-6">
-            <p className="text-[11px] font-bold tracking-[0.14em] text-[#008FCB] uppercase">
-              Coverage Area
-            </p>
-            <p className="mt-1.5 font-heading text-base font-extrabold text-[#102A40]">
-              NE Georgia &amp; Upstate SC
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#142B3D]/75">
-              Local knowledge of regional rock formations and groundwater zones.
-            </p>
-          </div>
+        <div className="flex flex-col gap-3 border-t border-[#102A40]/10 py-4 text-[10px] font-bold tracking-[0.08em] text-[#142B3D]/70 uppercase sm:flex-row sm:items-center sm:justify-between sm:text-[11px]">
+          <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="text-[#008FCB]">Serving</span>
+            {companyInfo.serviceRegionSummary}
+          </span>
 
-          <div className="border-b border-[#102A40]/10 py-5 sm:border-b-0 sm:border-r sm:pr-6 lg:px-6 lg:py-6">
-            <p className="text-[11px] font-bold tracking-[0.14em] text-[#008FCB] uppercase">
-              Core Capabilities
-            </p>
-            <p className="mt-1.5 font-heading text-base font-extrabold text-[#102A40]">
-              Wells, Pumps &amp; Geothermal
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#142B3D]/75">
-              Fresh water wells, hydrofracturing, pump service, and vertical ground loops.
-            </p>
-          </div>
-
-          <div className="py-5 sm:pl-6 lg:py-6">
-            <p className="text-[11px] font-bold tracking-[0.14em] text-[#008FCB] uppercase">
-              Direct Office Line
-            </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a
               href={companyInfo.phoneHref}
-              className="mt-1.5 inline-block font-heading text-xl font-extrabold tabular-nums text-[#102A40] transition-colors hover:text-[#008FCB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7]"
+              className="inline-flex items-center gap-2 font-extrabold text-[#102A40] transition-colors hover:text-[#008FCB]"
             >
-              {companyInfo.phoneDisplay}
+              <Phone size={13} className="text-[#03AFF7]" aria-hidden="true" />
+              <span className="tabular-nums">{companyInfo.phoneDisplay}</span>
             </a>
-            <p className="mt-1 text-xs text-[#142B3D]/75">
-              <Link
-                to="/request-estimate"
-                className="font-semibold text-[#008FCB] underline-offset-4 hover:underline"
-              >
-                Or request an estimate online
-              </Link>
-            </p>
+            <Link
+              to="/request-estimate"
+              className="inline-flex items-center gap-1.5 text-[#008FCB] transition-colors hover:text-[#102A40]"
+            >
+              Request an estimate
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

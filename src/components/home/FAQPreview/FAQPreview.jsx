@@ -1,50 +1,32 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
 import { faqCategories } from "../../../data/faqs.js";
 import { getPublishedHomeFaqs } from "../../../utils/homeSubsurface.js";
-import { useGsapContext } from "../../../animations/pageAnimations.js";
 
 export default function FAQPreview() {
-  const sectionRef = useRef(null);
   const faqs = useMemo(() => getPublishedHomeFaqs(faqCategories, 4), []);
   const [openId, setOpenId] = useState(faqs[0]?.id ?? null);
-
-  useGsapContext(sectionRef, ({ gsap, prefersReducedMotion, scope }) => {
-    if (prefersReducedMotion) return;
-
-    gsap.from(".home-faq-reveal", {
-      opacity: 0,
-      y: 18,
-      duration: 0.65,
-      stagger: 0.08,
-      ease: "power3.out",
-      immediateRender: false,
-      clearProps: "transform,opacity",
-      scrollTrigger: {
-        trigger: scope,
-        start: "top 86%",
-        once: true,
-      },
-    });
-  });
 
   if (faqs.length === 0) return null;
 
   return (
     <section
-      ref={sectionRef}
-      className="border-b border-[#102A40]/10 bg-[#F2F8FC] py-12 text-[#102A40] sm:py-16 lg:py-20"
+      className="border-b border-[#102A40]/10 bg-[#F2F8FC] py-14 text-[#102A40] sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Heading & All FAQs Link */}
           <div className="home-faq-reveal lg:col-span-4">
-            <span className="text-xs font-bold tracking-[0.14em] text-[#008FCB] uppercase">
-              Common Questions
+            <span className="inline-flex items-center gap-3 text-[9px] font-extrabold tracking-[0.24em] text-[#008FCB] uppercase sm:text-[10px]">
+              <span className="h-px w-7 bg-[#03AFF7]" />
+              05 — Common questions
             </span>
-            <h2 className="mt-3 font-heading text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#102A40] [text-wrap:balance]">
-              Answers Before You Break Ground.
+            <h2 className="mt-4 font-heading text-[clamp(2rem,3.8vw,3.2rem)] leading-[0.98] font-extrabold tracking-[-0.05em] text-[#102A40] [text-wrap:balance]">
+              Answers before you{" "}
+              <span className="font-display font-semibold tracking-[-0.04em] text-[#008FCB] italic">
+                break ground.
+              </span>
             </h2>
             <p className="mt-4 text-[15px] leading-[1.75] text-[#142B3D]/80">
               Straightforward information on well drilling, hydrofracturing,
@@ -64,7 +46,7 @@ export default function FAQPreview() {
 
           {/* Right Column: Accessible Accordion */}
           <div className="lg:col-span-8">
-            <div className="divide-y divide-[#102A40]/12 rounded-[12px] border border-[#102A40]/10 bg-white px-4 sm:px-8">
+            <div className="divide-y divide-[#102A40]/12 rounded-[4px] border border-[#102A40]/10 bg-white px-4 sm:px-7">
               {faqs.map((item) => {
                 const isOpen = openId === item.id;
                 const panelId = `home-faq-panel-${item.id}`;
