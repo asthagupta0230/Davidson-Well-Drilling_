@@ -98,17 +98,17 @@ export default function ServiceSection({ service }) {
       <section
         id={service.id}
         ref={sectionRef}
-        className="scroll-mt-24 border-b border-[#102A40]/10 bg-white py-24"
+        className="scroll-mt-24 border-b border-[#102A40]/10 bg-white py-12 sm:py-16 lg:py-18"
       >
-        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="srv-animate relative lg:col-span-7">
-              <div className="overflow-hidden rounded-[14px] bg-[#F2F8FC]">
+              <div className="group overflow-hidden rounded-[14px] bg-[#F2F8FC]">
                 <img
                   src={service.image}
                   alt={service.imageAlt}
                   loading="lazy"
-                  className="aspect-[16/11] w-full object-cover object-center"
+                  className="aspect-[16/11] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.025]"
                 />
               </div>
               <div className="mt-4 flex items-center justify-between border-t border-[#03AFF7]/40 pt-3 text-[11px] font-bold tracking-[0.14em] text-[#008FCB] uppercase">
@@ -160,10 +160,10 @@ export default function ServiceSection({ service }) {
       <section
         id={service.id}
         ref={sectionRef}
-        className="scroll-mt-24 bg-[#F2F8FC] py-24"
+        className="scroll-mt-24 bg-[#F2F8FC] py-12 sm:py-16 lg:py-18"
       >
-        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="srv-animate order-2 lg:order-1 lg:col-span-5">
               <span className="font-heading text-6xl font-extrabold text-[#03AFF7]/25">
                 {service.number}
@@ -197,12 +197,12 @@ export default function ServiceSection({ service }) {
             </div>
 
             <div className="srv-animate relative order-1 lg:order-2 lg:col-span-7">
-              <div className="overflow-hidden rounded-[14px] lg:ml-10">
+              <div className="group overflow-hidden rounded-[14px] lg:ml-10">
                 <img
                   src={service.image}
                   alt={service.imageAlt}
                   loading="lazy"
-                  className="aspect-[16/11] w-full object-cover object-left"
+                  className="aspect-[16/11] w-full object-cover object-left transition-transform duration-700 group-hover:scale-[1.025]"
                 />
               </div>
               <div className="mt-4 rounded-[10px] bg-[#008FCB] p-6 text-white sm:max-w-[340px] lg:-mt-16 lg:relative lg:z-10">
@@ -227,10 +227,10 @@ export default function ServiceSection({ service }) {
       <section
         id={service.id}
         ref={sectionRef}
-        className="scroll-mt-24 border-b border-[#102A40]/10 bg-white py-24"
+        className="scroll-mt-24 border-b border-[#102A40]/10 bg-white py-12 sm:py-16 lg:py-18"
       >
-        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="srv-animate lg:col-span-6">
               <GeothermalCrossSectionDiagram />
             </div>
@@ -278,10 +278,10 @@ export default function ServiceSection({ service }) {
       <section
         id={service.id}
         ref={sectionRef}
-        className="scroll-mt-24 bg-[#F2F8FC] py-24"
+        className="scroll-mt-24 bg-[#F2F8FC] py-12 sm:py-16 lg:py-18"
       >
-        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="srv-animate lg:col-span-6">
               <span className="text-[10px] font-bold tracking-[0.18em] text-[#008FCB] uppercase">
                 {service.eyebrow}
@@ -344,10 +344,10 @@ export default function ServiceSection({ service }) {
     <section
       id={service.id}
       ref={sectionRef}
-      className="scroll-mt-24 bg-[#102A40] py-24 text-white"
+      className="scroll-mt-24 bg-[#102A40] py-12 text-white sm:py-16 lg:py-18"
     >
-      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="srv-animate lg:col-span-6">
             <span className="text-[10px] font-bold tracking-[0.18em] text-[#03AFF7] uppercase">
               {service.eyebrow}
@@ -381,12 +381,12 @@ export default function ServiceSection({ service }) {
           </div>
 
           <div className="srv-animate lg:col-span-6">
-            <div className="overflow-hidden rounded-[14px] border border-white/15">
+            <div className="group overflow-hidden rounded-[14px] border border-white/15">
               <img
                 src={service.image}
                 alt={service.imageAlt}
                 loading="lazy"
-                className="aspect-[16/11] w-full object-cover object-center"
+                className="aspect-[16/11] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.025]"
               />
             </div>
           </div>

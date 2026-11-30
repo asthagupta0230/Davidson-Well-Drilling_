@@ -2,21 +2,22 @@ import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 
 export default function FAQAccordion({ items }) {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(-1);
 
   return (
     <div className="divide-y divide-[#102A40]/12 border-y border-[#102A40]/12">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
-          <div key={item.question} className="py-6">
+          <div key={item.question} className="py-4 sm:py-5">
             <button
               type="button"
               aria-expanded={isOpen}
+              aria-controls={`faq-answer-${idx}`}
               onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-              className="flex w-full items-start justify-between gap-4 text-left"
+              className="group flex min-h-11 w-full items-start justify-between gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#03AFF7]"
             >
-              <span className="font-heading text-lg font-bold text-[#102A40] sm:text-xl">
+              <span className="max-w-[760px] font-heading text-base font-extrabold leading-snug tracking-[-0.025em] text-[#102A40] transition-colors group-hover:text-[#008FCB] sm:text-lg">
                 {item.question}
               </span>
               <span
@@ -31,7 +32,7 @@ export default function FAQAccordion({ items }) {
             </button>
 
             {isOpen && (
-              <div className="mt-4 pr-10">
+              <div id={`faq-answer-${idx}`} className="faq-answer-enter mt-3 pr-2 sm:pr-12">
                 <p className="text-[15px] leading-[1.8] text-[#142B3D]/85">
                   {item.answer}
                 </p>

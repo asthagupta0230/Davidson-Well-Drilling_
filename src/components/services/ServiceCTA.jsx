@@ -4,9 +4,9 @@ import { companyInfo } from "../../data/navigation.js";
 
 export default function ServiceCTA() {
   return (
-    <section className="bg-white py-24">
-      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-[16px] bg-[#F2F8FC] p-9 sm:p-14 lg:flex-row lg:items-center">
+    <section className="bg-white py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-[16px] bg-[#F2F8FC] p-5 sm:p-8 lg:flex-row lg:items-center lg:p-10">
           <SectionHeading
             eyebrow="NEXT STEP"
             title="Looking for the"

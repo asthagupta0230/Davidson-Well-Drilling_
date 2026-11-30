@@ -19,6 +19,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 96px;
   }
 
   body {
@@ -47,14 +48,74 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
   ::selection {
     color: #ffffff;
     background: #008FCB;
   }
 }
 
+.scrollbar-hidden {
+  scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes work-lightbox-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes work-lightbox-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes work-lightbox-zoom-in {
+  from { opacity: 0; transform: scale(.92) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes work-lightbox-zoom-out {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(.94) translateY(8px); }
+}
+
+.work-lightbox-backdrop {
+  animation: work-lightbox-fade-in .2s ease-out both;
+}
+
+.work-lightbox-backdrop.is-closing {
+  animation: work-lightbox-fade-out .18s ease-in both;
+}
+
+.work-lightbox-dialog {
+  animation: work-lightbox-zoom-in .26s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.work-lightbox-dialog.is-closing {
+  animation: work-lightbox-zoom-out .18s ease-in both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .work-lightbox-backdrop,
+  .work-lightbox-backdrop.is-closing,
+  .work-lightbox-dialog,
+  .work-lightbox-dialog.is-closing {
+    animation-duration: .01ms;
   }
 }

@@ -1,3 +1,5 @@
+import { homeMedia } from "./homeMedia.js";
+
 export const homeExpertisePanels = [
   {
     id: "water-well-drilling",
@@ -5,9 +7,9 @@ export const homeExpertisePanels = [
     title: "Water Well Drilling",
     eyebrow: "FRESH WATER SUPPLY",
     description:
-      "Fresh water well drilling tailored to regional rock and groundwater conditions across Northeast Georgia and Upstate South Carolina.",
+      "Fresh water wells planned around regional ground conditions.",
     to: "/services#water-well-drilling",
-    image: "/images/section2.jpg",
+    image: homeMedia.serviceWellDrilling.src,
     imageAlt: "Davidson Well Drilling technician on site during water well drilling operations",
   },
   {
@@ -16,9 +18,9 @@ export const homeExpertisePanels = [
     title: "Hydrofracturing",
     eyebrow: "YIELD ENHANCEMENT",
     description:
-      "Targeted downhole fracture stimulation designed to open bedrock water pathways and improve flow in low-producing wells.",
+      "Downhole fracture stimulation for low-producing bedrock wells.",
     to: "/services#hydrofracturing",
-    image: "/images/section2.jpg",
+    image: homeMedia.serviceHydrofracturing.src,
     imageAlt: "Hydrofracturing field preparation and wellhead equipment",
   },
   {
@@ -27,9 +29,9 @@ export const homeExpertisePanels = [
     title: "Geothermal Ground Loop Systems",
     eyebrow: "THERMAL EXCHANGE",
     description:
-      "Vertical ground loop drilling and geothermal ground loop installation engineered for consistent subsurface thermal transfer.",
+      "Vertical ground loop drilling and geothermal installation.",
     to: "/services#geothermal-ground-loop-system",
-    image: "/images/section2.jpg",
+    image: homeMedia.serviceGeothermal.src,
     imageAlt: "Geothermal ground loop drilling and downhole loop installation",
   },
   {
@@ -38,9 +40,9 @@ export const homeExpertisePanels = [
     title: "Pump Services",
     eyebrow: "WATER PUMPS & SERVICE",
     description:
-      "Water pump installation, downhole placement, and ongoing pump service to maintain steady household and property water pressure.",
+      "Pump installation, downhole placement, and pump service.",
     to: "/services#downhole-installation",
-    image: "/images/section2.jpg",
+    image: homeMedia.introField.src,
     imageAlt: "Water pump installation and service inspection by Davidson Well Drilling",
   },
 ];
@@ -53,13 +55,12 @@ export const detailedServices = [
     title: "Water Well Drilling",
     subtitle: "Fresh Water Well Drilling for Northeast Georgia & Upstate South Carolina",
     description:
-      "Davidson Well Drilling, Inc. provides fresh water well drilling for residential and property applications across Northeast Georgia and Upstate South Carolina. Drawing on regional experience since 1973, our crew plans borehole placement, drilling execution, and well completion to deliver a dependable water source.",
+      "Fresh water well drilling planned around your property and regional ground conditions.",
     capabilities: [
-      "Fresh water well drilling tailored to local bedrock and overburden conditions",
-      "Site evaluation and well placement planning across NE Georgia & Upstate SC",
-      "Complete well construction, casing, and downhole pump integration",
+      "Site evaluation and well placement",
+      "Drilling, casing, and pump integration",
     ],
-    image: "/images/section2.jpg",
+    image: homeMedia.serviceWellDrilling.src,
     imageAlt: "Davidson Well Drilling technician inspecting water well drilling equipment",
     layoutType: "depth-split",
   },
@@ -70,13 +71,12 @@ export const detailedServices = [
     title: "Hydrofracturing",
     subtitle: "Subsurface Fracture Stimulation for Low-Yield Wells",
     description:
-      "In crystalline bedrock formations common throughout Northeast Georgia and Upstate South Carolina, water travels through natural fractures in the rock. Hydrofracturing introduces controlled downhole water pressure to clear and expand existing fissures, helping improve water inflow and recovery in low-yielding wells.",
+      "Controlled downhole pressure opens existing bedrock fractures around a low-yield well.",
     capabilities: [
-      "Targeted downhole hydrofracturing for low-producing drilled wells",
-      "Designed to connect water-bearing rock fractures around the wellbore",
-      "Evaluated and executed by experienced Davidson field personnel",
+      "For low-producing drilled wells",
+      "Connects natural water-bearing fractures",
     ],
-    image: "/images/section2.jpg",
+    image: homeMedia.serviceHydrofracturing.src,
     imageAlt: "Field crew preparing downhole hydrofracturing equipment",
     layoutType: "overlap-editorial",
   },
@@ -87,13 +87,12 @@ export const detailedServices = [
     title: "Geothermal Ground Loop System",
     subtitle: "Closed-Loop Subsurface Heat Exchange Installation",
     description:
-      "Geothermal ground loop installation utilizes stable underground temperatures to support efficient heating and cooling systems. Davidson Well Drilling installs durable closed-loop ground heat exchangers coordinated with your site layout and mechanical requirements.",
+      "Closed-loop ground heat exchangers connect your system with stable underground temperatures.",
     capabilities: [
-      "Geothermal ground loop installation for residential and commercial projects",
-      "Subsurface loop placement and thermally conductive grouting",
-      "Coordinated execution with property builders and HVAC contractors",
+      "Vertical loop placement and sealing",
+      "Coordinated with site and system requirements",
     ],
-    image: "/images/section2.jpg",
+    image: homeMedia.serviceGeothermal.src,
     imageAlt: "Geothermal ground loop installation field operations",
     layoutType: "cross-section",
   },
@@ -104,13 +103,12 @@ export const detailedServices = [
     title: "Vertical Ground Loop Drilling",
     subtitle: "Deep Borehole Drilling for Compact Surface Footprints",
     description:
-      "When lot size, landscaping, or rocky terrain limits horizontal trenching, vertical ground loop drilling provides an effective subsurface solution. Our drilling team bores vertical shafts to specified depths for closed-loop geothermal piping.",
+      "Vertical boreholes make room for geothermal loops where the surface footprint is limited.",
     capabilities: [
-      "Vertical borehole drilling engineered for geothermal loop arrays",
-      "Ideal for properties with limited surface acreage or steep terrain",
-      "Consistent deep-earth thermal performance year-round",
+      "Vertical borehole drilling for loop arrays",
+      "Installation designed around available site space",
     ],
-    image: "/images/section2.jpg",
+    image: homeMedia.serviceGeothermal.src,
     imageAlt: "Vertical ground loop drilling rig and field technician",
     layoutType: "vertical-shaft",
   },
@@ -121,13 +119,12 @@ export const detailedServices = [
     title: "Downhole Installation & Pump Service",
     subtitle: "Water Pumps, Pump Service & Precision Downhole Placement",
     description:
-      "Reliable water delivery depends on accurate downhole installation and well-matched pumping equipment. We install and service water pumps, drop pipe, downhole assemblies, and geothermal loop strings with careful attention to long-term operation.",
+      "Pump and downhole installation for water wells and geothermal systems.",
     capabilities: [
-      "Water pumps and submersible pump system installation",
-      "Comprehensive pump service, diagnostics, and replacement",
-      "Precision downhole installation for wells and vertical loops",
+      "Water pumps and drop pipe",
+      "Downhole installation and pump service",
     ],
-    image: "/images/section2.jpg",
+    image: homeMedia.introField.src,
     imageAlt: "Water pump and downhole installation equipment inspection",
     layoutType: "technical-band",
   },
@@ -203,9 +200,8 @@ export const workGalleryItems = [
     category: "Water Well Drilling",
     title: "Fresh Water Well Drilling & Wellhead Setup",
     region: "Northeast Georgia & Upstate South Carolina",
-    description:
-      "Field drilling and wellhead completion engineered for dependable residential groundwater supply.",
-    image: "/images/section2.jpg",
+    description: "Field drilling and wellhead completion.",
+    image: homeMedia.serviceWellDrilling.src,
     alt: "Davidson Well Drilling technician working at a fresh water well site",
     aspectClass: "aspect-[16/11]",
     spanClass: "lg:col-span-7",
@@ -215,9 +211,8 @@ export const workGalleryItems = [
     category: "Pump Services",
     title: "Water Pump & Downhole System Service",
     region: "Northeast Georgia & Upstate South Carolina",
-    description:
-      "Submersible water pump installation, pressure inspection, and downhole assembly service.",
-    image: "/images/section2.jpg",
+    description: "Pump inspection and downhole assembly service.",
+    image: homeMedia.introField.src,
     alt: "Water pump and downhole equipment inspection on site",
     aspectClass: "aspect-[4/5]",
     spanClass: "lg:col-span-5",
@@ -227,9 +222,8 @@ export const workGalleryItems = [
     category: "Hydrofracturing",
     title: "Bedrock Well Hydrofracturing Operations",
     region: "Northeast Georgia & Upstate South Carolina",
-    description:
-      "Downhole fracture stimulation performed to enhance groundwater inflow in low-yield rock wells.",
-    image: "/images/section2.jpg",
+    description: "Downhole fracture stimulation in bedrock wells.",
+    image: homeMedia.serviceHydrofracturing.src,
     alt: "Field preparation for water well hydrofracturing service",
     aspectClass: "aspect-[4/3]",
     spanClass: "lg:col-span-5",
@@ -239,9 +233,8 @@ export const workGalleryItems = [
     category: "Geothermal Installation",
     title: "Vertical Ground Loop Drilling & Installation",
     region: "Northeast Georgia & Upstate South Carolina",
-    description:
-      "Vertical borehole drilling and closed-loop geothermal ground heat exchanger installation.",
-    image: "/images/section2.jpg",
+    description: "Vertical borehole drilling and geothermal loop installation.",
+    image: homeMedia.serviceGeothermal.src,
     alt: "Vertical ground loop drilling and geothermal installation project",
     aspectClass: "aspect-[16/10]",
     spanClass: "lg:col-span-7",

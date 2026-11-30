@@ -29,11 +29,11 @@ export default function FinalCTA() {
   return (
     <section
       ref={sectionRef}
-      className="bg-white py-16 text-[#102A40] sm:py-24"
+      className="bg-white py-12 text-[#102A40] sm:py-16"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        <div className="overflow-hidden rounded-[16px] bg-[linear-gradient(125deg,#102A40_0%,#142B3D_55%,#008FCB_100%)] p-6 text-white sm:p-10 lg:p-14">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="overflow-hidden rounded-[16px] bg-[linear-gradient(125deg,#102A40_0%,#142B3D_55%,#008FCB_100%)] p-5 text-white sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
               <div className="home-cta-reveal flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#03AFF7] uppercase">
                 <MapPin size={15} aria-hidden="true" />

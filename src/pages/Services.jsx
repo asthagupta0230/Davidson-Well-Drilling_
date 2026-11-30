@@ -4,6 +4,7 @@ import Footer from "../components/common/Footer.jsx";
 import ServicesHero from "../components/services/ServicesHero.jsx";
 import ServiceSection from "../components/services/ServiceSection.jsx";
 import ServiceCTA from "../components/services/ServiceCTA.jsx";
+import Process from "../components/home/Process/Process.jsx";
 import { detailedServices } from "../data/services.js";
 
 export default function Services() {
@@ -20,6 +21,7 @@ export default function Services() {
         {detailedServices.map((service) => (
           <ServiceSection key={service.id} service={service} />
         ))}
+        <Process variant="services" />
         <ServiceCTA />
       </main>
       <Footer />

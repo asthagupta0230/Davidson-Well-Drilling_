@@ -133,7 +133,7 @@ export default function ServicesShowcase() {
       ref={sectionRef}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative overflow-hidden bg-[#102A40] py-16 text-white sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-[#102A40] py-12 text-white sm:py-16 lg:py-20"
     >
       {/* Subtle architectural subsurface grid */}
       <div
@@ -163,7 +163,7 @@ export default function ServicesShowcase() {
         </div>
 
         {/* Asymmetric Split: Kinetic Index + Compact Animated Specimen Stage */}
-        <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-7 grid grid-cols-1 items-center gap-7 lg:mt-9 lg:grid-cols-12 lg:gap-10">
           {/* Left 7 Cols: Interactive Editorial Service Rows with Compact Animated Thumbnails */}
           <div className="divide-y divide-white/12 border-b border-white/12 lg:col-span-7">
             {CORE_SERVICES.map((item, idx) => {

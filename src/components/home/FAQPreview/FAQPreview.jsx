@@ -34,10 +34,10 @@ export default function FAQPreview() {
   return (
     <section
       ref={sectionRef}
-      className="border-b border-[#102A40]/10 bg-[#F2F8FC] py-16 text-[#102A40] sm:py-24 lg:py-28"
+      className="border-b border-[#102A40]/10 bg-[#F2F8FC] py-12 text-[#102A40] sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Heading & All FAQs Link */}
           <div className="home-faq-reveal lg:col-span-4">
             <span className="text-xs font-bold tracking-[0.14em] text-[#008FCB] uppercase">

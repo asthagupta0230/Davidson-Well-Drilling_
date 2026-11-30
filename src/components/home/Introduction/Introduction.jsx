@@ -74,10 +74,10 @@ export default function Introduction() {
     <section
       id="about"
       ref={sectionRef}
-      className="bg-white py-16 text-[#102A40] sm:py-24 lg:py-28"
+      className="bg-white py-12 text-[#102A40] sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Narrative + Compact Framed Field Photo */}
           <div className="lg:col-span-6">
             <span className="home-intro-reveal block text-xs font-bold tracking-[0.14em] text-[#008FCB] uppercase">

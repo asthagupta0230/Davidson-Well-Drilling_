@@ -3,28 +3,25 @@ import { companyInfo } from "../../data/navigation.js";
 
 export default function ServiceArea() {
   return (
-    <section className="bg-[#102A40] py-24 text-white">
-      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+    <section className="bg-[#102A40] py-12 text-white sm:py-16 lg:py-18">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-6">
             <span className="text-[10px] font-bold tracking-[0.18em] text-[#03AFF7] uppercase">
               SERVICE REGION
             </span>
-            <h2 className="mt-3 font-heading text-[clamp(30px,3.5vw,46px)] font-extrabold leading-[1.1] text-white">
-              Proudly Serving Northeast Georgia &amp; Upstate South Carolina.
+            <h2 className="mt-3 font-heading text-[clamp(32px,4.5vw,54px)] font-extrabold leading-[0.98] tracking-[-0.05em] text-white [text-wrap:balance]">
+              Northeast Georgia. Upstate South Carolina.
             </h2>
-            <p className="mt-5 text-[15px] leading-[1.8] text-white/85">
-              Subsurface geology changes from county to county. Working across
-              Northeast Georgia and Upstate South Carolina since 1973 gives our
-              crew practical familiarity with regional rock formations and
-              aquifer conditions.
+            <p className="mt-4 max-w-[550px] text-sm leading-[1.75] text-white/75 sm:text-base">
+              Local bedrock knowledge built through field work in the region since 1973.
             </p>
 
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
               {companyInfo.serviceRegions.map((region) => (
                 <div
                   key={region}
-                  className="border-l-2 border-[#03AFF7] pl-4"
+                  className="rounded-[12px] border border-white/10 bg-white/5 p-4 transition-colors hover:border-[#03AFF7]/50 hover:bg-white/10"
                 >
                   <MapPin size={18} className="text-[#03AFF7]" />
                   <h3 className="mt-2 font-heading text-lg font-bold text-white">
@@ -37,7 +34,7 @@ export default function ServiceArea() {
               ))}
             </div>
 
-            <div className="mt-8">
+            <div className="mt-6">
               <a
                 href={companyInfo.phoneHref}
                 className="inline-flex items-center gap-2 text-sm font-extrabold text-[#8CE0FF] hover:text-white"
@@ -50,7 +47,7 @@ export default function ServiceArea() {
 
           {/* Clean Regional Coordinate Graphic */}
           <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-[14px] border border-white/15 bg-[#142B3D] p-8 sm:p-10">
+            <div className="relative overflow-hidden rounded-[14px] border border-white/15 bg-[#142B3D] p-4 sm:p-7 lg:p-9">
               <svg
                 viewBox="0 0 480 320"
                 fill="none"
