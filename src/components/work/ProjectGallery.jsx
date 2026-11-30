@@ -109,7 +109,7 @@ export default function ProjectGallery() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[920px] overflow-hidden rounded-[14px] bg-white text-[#102A40] shadow-2xl"
+            className="relative max-h-[90dvh] w-full max-w-[920px] overflow-y-auto rounded-[14px] bg-white text-[#102A40] shadow-2xl"
           >
             <button
               type="button"
@@ -123,7 +123,7 @@ export default function ProjectGallery() {
             <img
               src={lightboxItem.image}
               alt={lightboxItem.alt}
-              className="max-h-[65vh] w-full object-cover object-center"
+              className="max-h-[55vh] w-full object-cover object-center sm:max-h-[65vh]"
             />
 
             <div className="p-6 sm:p-8">

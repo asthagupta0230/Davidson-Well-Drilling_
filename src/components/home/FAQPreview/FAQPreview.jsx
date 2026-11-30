@@ -34,10 +34,10 @@ export default function FAQPreview() {
   return (
     <section
       ref={sectionRef}
-      className="border-b border-[#102A40]/10 bg-[#F2F8FC] py-20 text-[#102A40] sm:py-24 lg:py-28"
+      className="border-b border-[#102A40]/10 bg-[#F2F8FC] py-16 text-[#102A40] sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Heading & All FAQs Link */}
           <div className="home-faq-reveal lg:col-span-4">
             <span className="text-xs font-bold tracking-[0.14em] text-[#008FCB] uppercase">
@@ -64,7 +64,7 @@ export default function FAQPreview() {
 
           {/* Right Column: Accessible Accordion */}
           <div className="lg:col-span-8">
-            <div className="divide-y divide-[#102A40]/12 rounded-[12px] border border-[#102A40]/10 bg-white px-6 sm:px-8">
+            <div className="divide-y divide-[#102A40]/12 rounded-[12px] border border-[#102A40]/10 bg-white px-4 sm:px-8">
               {faqs.map((item) => {
                 const isOpen = openId === item.id;
                 const panelId = `home-faq-panel-${item.id}`;
@@ -100,7 +100,7 @@ export default function FAQPreview() {
                     {isOpen && (
                       <div
                         id={panelId}
-                        className="pb-6 pr-12 text-sm leading-[1.75] text-[#142B3D]/80"
+                        className="pb-6 pr-2 text-sm leading-[1.75] text-[#142B3D]/80 sm:pr-10"
                       >
                         {item.answer}
                       </div>

@@ -85,7 +85,7 @@ export default function Navbar({ variant = "solid" }) {
           : "sticky top-0 z-50 border-b border-[#102A40]/10 bg-white/95 backdrop-blur-md"
       }
     >
-      <div className="mx-auto flex h-[78px] max-w-[1280px] items-center justify-between gap-6 px-6 sm:px-10 lg:h-[88px] lg:gap-8 lg:px-12">
+      <div className="mx-auto flex h-[78px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:gap-6 sm:px-8 lg:h-[88px] lg:gap-8 lg:px-12">
         {/* Zone 1: Brand Wordmark */}
         <Link
           to="/"
@@ -265,7 +265,7 @@ export default function Navbar({ variant = "solid" }) {
         <nav
           id="mobile-nav-panel"
           aria-label="Mobile navigation"
-          className="border-t border-white/15 bg-[#102A40] px-6 py-5 text-white shadow-2xl lg:hidden"
+          className="max-h-[calc(100dvh-78px)] overflow-y-auto border-t border-white/15 bg-[#102A40] px-4 py-5 text-white shadow-2xl sm:px-8 lg:hidden"
         >
           <div className="space-y-1">
             {primaryNavLinks.map((link) =>

@@ -57,7 +57,7 @@ function HeroCard({ src, alt, caption, depth, className }) {
           referrerPolicy="no-referrer"
           className="aspect-[4/3] w-full rounded-[8px] object-cover"
         />
-        <figcaption className="hidden px-1 pb-0.5 pt-2 text-[10px] min-[360px]:block font-bold uppercase leading-tight tracking-[0.08em] text-[#142B3D] sm:text-[11px] sm:tracking-[0.12em]">
+        <figcaption className="px-1 pb-0.5 pt-2 text-[10px] font-bold uppercase leading-tight tracking-[0.08em] text-[#142B3D] line-clamp-2 sm:text-[11px] sm:tracking-[0.12em]">
           {caption}
         </figcaption>
       </figure>
@@ -181,15 +181,15 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_72%_40%,rgba(3,175,247,0.14),rgba(3,175,247,0)_55%)]"
       />
 
-      <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 px-6 pb-14 pt-12 sm:px-10 sm:pt-14 lg:grid-cols-12 lg:gap-14 lg:px-12 lg:pb-12 lg:pt-12">
+      <div className="relative mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-10 px-4 pb-12 pt-10 sm:gap-12 sm:px-8 sm:pb-14 sm:pt-14 lg:grid-cols-12 lg:gap-14 lg:px-12 lg:pb-12 lg:pt-12">
         {/* Copy */}
         <div className="relative z-10 lg:col-span-6">
-          <p className="hero-reveal inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#142B3D]">
-            <span aria-hidden="true" className="h-px w-8 bg-[#03AFF7]" />
-            Davidson Well Drilling, Inc. · Established {companyInfo.established}
+          <p className="hero-reveal inline-flex flex-wrap items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#142B3D] sm:gap-3 sm:tracking-[0.18em]">
+            <span aria-hidden="true" className="h-px w-6 bg-[#03AFF7] sm:w-8" />
+            <span>Davidson Well Drilling, Inc. · Established {companyInfo.established}</span>
           </p>
 
-          <h1 className="mt-6 font-display text-[clamp(2.5rem,7vw,3.75rem)] font-bold leading-[0.98] tracking-[-0.02em] text-[#102A40]">
+          <h1 className="mt-5 font-display text-[clamp(2.15rem,6.5vw,3.75rem)] font-bold leading-[0.98] tracking-[-0.02em] text-[#102A40] sm:mt-6">
             {HEADLINE_LINES.map((line, index) => {
               const isLast = index === HEADLINE_LINES.length - 1;
               return (
@@ -239,11 +239,11 @@ export default function Hero() {
             className="pointer-events-none absolute left-1/2 top-1/2 hidden size-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(3,175,247,0.22),rgba(3,175,247,0))] lg:block"
           />
 
-          <div className="relative h-[320px] w-full sm:h-[380px] lg:absolute lg:inset-x-[8%] lg:inset-y-0 lg:h-auto">
+          <div className="relative h-[260px] w-full min-[420px]:h-[310px] sm:h-[380px] lg:absolute lg:inset-x-[8%] lg:inset-y-0 lg:h-auto">
             <DrillingCenterpiece />
           </div>
 
-          <div className="mt-7 grid grid-cols-[repeat(3,minmax(0,1fr))] gap-3 sm:gap-4 lg:absolute lg:inset-0 lg:mt-0 lg:block lg:pointer-events-none">
+          <div className="mt-6 grid grid-cols-1 gap-3 min-[420px]:grid-cols-3 sm:mt-7 sm:gap-4 lg:pointer-events-none lg:absolute lg:inset-0 lg:mt-0 lg:block">
             {HERO_CARDS.map((card) => (
               <HeroCard key={card.caption} {...card} />
             ))}
@@ -253,7 +253,7 @@ export default function Hero() {
 
       {/* Service-area strip */}
       <div className="relative z-10 border-t border-[#102A40]/10 bg-white">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-6 py-4 text-xs font-semibold text-[#142B3D]/85 sm:px-10 lg:px-12">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-8 gap-y-1.5 px-4 py-4 text-xs font-semibold text-[#142B3D]/85 sm:px-8 lg:px-12">
           <span>Serving {companyInfo.serviceRegionSummary}</span>
           <span className="text-[#142B3D]/65">
             Water Wells · Pump Service · Hydrofracturing · Vertical Geothermal Loops

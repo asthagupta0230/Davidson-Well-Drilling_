@@ -46,10 +46,10 @@ export default function Process() {
   return (
     <section
       ref={sectionRef}
-      className="bg-white py-20 text-[#102A40] sm:py-24 lg:py-28"
+      className="bg-white py-16 text-[#102A40] sm:py-24 lg:py-28"
     >
-      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: Why Davidson */}
           <div className="lg:col-span-5">
             <span className="home-process-reveal text-xs font-bold tracking-[0.14em] text-[#008FCB] uppercase">

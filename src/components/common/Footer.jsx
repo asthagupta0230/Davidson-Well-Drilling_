@@ -35,10 +35,10 @@ export default function Footer() {
         />
       </svg>
 
-      <div className="relative mx-auto max-w-[1280px] px-6 pt-16 pb-12 sm:px-10 lg:px-12 lg:pt-20">
-        <div className="grid grid-cols-1 gap-12 pb-14 md:grid-cols-2 lg:grid-cols-12">
+      <div className="relative mx-auto max-w-[1280px] px-4 pt-14 pb-10 sm:px-8 sm:pt-16 sm:pb-12 lg:px-12 lg:pt-20">
+        <div className="grid grid-cols-1 gap-10 pb-12 sm:grid-cols-2 sm:gap-12 sm:pb-14 lg:grid-cols-12">
           {/* Column 1: Brand & Description */}
-          <div className="lg:col-span-4">
+          <div className="sm:col-span-2 lg:col-span-4">
             <Link
               to="/"
               aria-label="Davidson Well Drilling, Inc. home"

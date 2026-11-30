@@ -7,9 +7,9 @@ export default function TrustStrip() {
       aria-label="Company overview"
       className="border-b border-[#102A40]/10 bg-[#F2F8FC] text-[#102A40]"
     >
-      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 divide-y divide-[#102A40]/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
-          <div className="py-6 sm:pr-6">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="border-b border-[#102A40]/10 py-5 sm:border-r sm:pr-6 lg:border-b-0 lg:py-6">
             <p className="text-[11px] font-bold tracking-[0.14em] text-[#008FCB] uppercase">
               Established
             </p>
@@ -21,7 +21,7 @@ export default function TrustStrip() {
             </p>
           </div>
 
-          <div className="py-6 sm:px-6">
+          <div className="border-b border-[#102A40]/10 py-5 sm:pl-6 lg:border-b-0 lg:border-r lg:px-6 lg:py-6">
             <p className="text-[11px] font-bold tracking-[0.14em] text-[#008FCB] uppercase">
               Coverage Area
             </p>
@@ -33,7 +33,7 @@ export default function TrustStrip() {
             </p>
           </div>
 
-          <div className="py-6 sm:pr-6 lg:px-6">
+          <div className="border-b border-[#102A40]/10 py-5 sm:border-b-0 sm:border-r sm:pr-6 lg:px-6 lg:py-6">
             <p className="text-[11px] font-bold tracking-[0.14em] text-[#008FCB] uppercase">
               Core Capabilities
             </p>
@@ -45,7 +45,7 @@ export default function TrustStrip() {
             </p>
           </div>
 
-          <div className="py-6 sm:pl-6">
+          <div className="py-5 sm:pl-6 lg:py-6">
             <p className="text-[11px] font-bold tracking-[0.14em] text-[#008FCB] uppercase">
               Direct Office Line
             </p>
