@@ -1,79 +1,136 @@
 import { useRef } from "react";
+import { ArrowDown } from "lucide-react";
 import { detailedServices } from "../../data/services.js";
-import {
-  animatePageEntrance,
-  useGsapContext,
-} from "../../animations/pageAnimations.js";
-import { homeMedia } from "../../data/homeMedia.js";
+import { serviceChapters } from "../../data/serviceStories.js";
+import ShaderCanvas from "./ShaderCanvas.jsx";
+import { WATER_FRAGMENT } from "./shaders.js";
+import { useGsapContext } from "../../animations/pageAnimations.js";
+
+const chapterById = Object.fromEntries(
+  serviceChapters.map((chapter) => [chapter.id, chapter])
+);
 
 export default function ServicesHero() {
   const heroRef = useRef(null);
 
-  useGsapContext(heroRef, ({ prefersReducedMotion, scope }) => {
-    animatePageEntrance(scope, prefersReducedMotion);
+  useGsapContext(heroRef, ({ gsap, prefersReducedMotion, scope }) => {
+    if (prefersReducedMotion) return;
+
+    gsap.from(scope.querySelectorAll(".hero-line-inner"), {
+      yPercent: 118,
+      duration: 1.1,
+      stagger: 0.09,
+      ease: "power4.out",
+      delay: 0.1,
+    });
+
+    gsap.from(scope.querySelectorAll(".hero-fade"), {
+      opacity: 0,
+      y: 20,
+      duration: 0.8,
+      stagger: 0.08,
+      ease: "power3.out",
+      delay: 0.5,
+    });
   });
 
   return (
     <section
       ref={heroRef}
-      className="relative overflow-hidden bg-[#F2F8FC] pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16"
+      className="relative isolate overflow-hidden bg-[#102A40] text-white"
     >
-      {/* Subtle Technical Grid */}
-      <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(3,175,247,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(3,175,247,0.08)_1px,transparent_1px)] [background-size:56px_56px]" />
+      <div className="absolute inset-0">
+        <ShaderCanvas fragmentShader={WATER_FRAGMENT} speed={1} />
+      </div>
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(16,42,64,.62)_0%,rgba(16,42,64,.36)_48%,rgba(16,42,64,.94)_100%)]" />
 
-      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 items-end gap-5 sm:gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <div className="page-hero-stagger inline-flex items-center gap-2.5 text-[10px] font-bold tracking-[0.18em] text-[#008FCB] uppercase sm:text-[11px]">
-              <span className="h-px w-6 bg-[#03AFF7]" />
-              OUR SERVICES · EST. 1973
-            </div>
+      <div className="relative mx-auto max-w-[1280px] px-4 pt-10 pb-8 sm:px-8 sm:pt-14 lg:px-12 lg:pt-20">
+        <div className="hero-fade flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-5 text-[9px] font-extrabold tracking-[0.22em] text-white/70 uppercase sm:text-[10px]">
+          <span className="inline-flex items-center gap-3">
+            <span className="h-px w-7 bg-[#03AFF7]" />
+            Our services · Vol. 05
+          </span>
+          <span className="tabular-nums">Est. 1973 · NE Georgia / Upstate SC</span>
+        </div>
 
-            <h1 className="page-hero-stagger mt-3 max-w-[850px] font-heading text-[clamp(38px,6vw,76px)] font-extrabold leading-[0.96] tracking-[-0.06em] text-[#102A40] [text-wrap:balance]">
-              Work built for the ground beneath you.
-            </h1>
-          </div>
+        <div className="grid grid-cols-1 gap-8 pt-8 pb-10 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-10 lg:pb-14">
+          <h1 className="lg:col-span-8">
+            <span className="sr-only">
+              Everything starts below the surface. Five subsurface disciplines.
+            </span>
+            {["Everything", "starts"].map((line) => (
+              <span key={line} className="block overflow-hidden">
+                <span
+                  aria-hidden="true"
+                  className="hero-line-inner block font-heading text-[clamp(46px,9.4vw,132px)] leading-[0.86] font-extrabold uppercase tracking-[-0.065em] text-white"
+                >
+                  {line}
+                </span>
+              </span>
+            ))}
+            <span className="block overflow-hidden pb-2">
+              <span
+                aria-hidden="true"
+                className="hero-line-inner block font-display text-[clamp(58px,12vw,172px)] leading-[0.82] font-semibold italic tracking-[-0.055em] text-[#03AFF7]"
+              >
+                below.
+              </span>
+            </span>
+          </h1>
 
-          <div className="lg:col-span-4">
-            <p className="page-hero-stagger max-w-[390px] text-sm leading-[1.7] text-[#142B3D]/80 sm:text-base">
-              Water wells, pumps, hydrofracturing, and geothermal loops across {" "}
-              Northeast Georgia and Upstate South Carolina.
+          <div className="lg:col-span-4 lg:pb-4">
+            <p className="hero-fade max-w-[360px] text-sm leading-[1.8] text-white/80 sm:text-base">
+              Five disciplines, one descent. From fresh water wells at the
+              surface to geothermal loops and downhole pumps — planned around
+              the ground beneath your property.
             </p>
+            <div className="hero-fade mt-6 flex items-center gap-3 text-[10px] font-extrabold tracking-[0.16em] text-[#8CE0FF] uppercase">
+              <span className="grid size-9 place-items-center rounded-full border border-white/25">
+                <ArrowDown size={15} aria-hidden="true" className="animate-bounce" />
+              </span>
+              Scroll to descend
+            </div>
           </div>
         </div>
 
-        {/* Wide Drilling Photograph + Jump Navigation Strip */}
-        <div className="page-hero-mask group relative mt-7 overflow-hidden rounded-[12px] bg-[#102A40] sm:mt-9 sm:rounded-[16px]">
-          <img
-            src={homeMedia.heroRig.src}
-            alt={homeMedia.heroRig.alt}
-            loading="lazy"
-            className="aspect-[16/8] min-h-[190px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02] sm:aspect-[21/8] sm:min-h-[260px]"
-          />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#102A40]/65 via-[#102A40]/15 to-transparent" />
-          <div className="page-hero-stagger absolute bottom-4 left-4 max-w-[80%] text-white sm:bottom-7 sm:left-8">
-            <span className="block text-[9px] font-extrabold tracking-[0.18em] text-[#8CE0FF] uppercase sm:text-[10px]">
-              Davidson Well Drilling · Est. 1973
-            </span>
-            <span className="mt-1 block font-heading text-lg font-extrabold sm:text-2xl">
-              Field expertise, from well to loop.
-            </span>
-          </div>
-        </div>
+        <nav
+          aria-label="Service chapters"
+          className="hero-fade grid grid-cols-2 gap-px overflow-hidden rounded-[8px] border border-white/15 bg-white/15 sm:grid-cols-3 lg:grid-cols-5"
+        >
+          {detailedServices.map((service) => {
+            const chapter = chapterById[service.id];
+            return (
+              <a
+                key={service.id}
+                href={`#${service.id}`}
+                className="group relative flex flex-col justify-between gap-6 bg-[#102A40]/72 p-4 backdrop-blur-sm transition-colors duration-300 hover:bg-[#03AFF7]/16 sm:p-5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span className="font-mono text-[10px] font-bold tabular-nums text-[#03AFF7]">
+                    {service.number}
+                  </span>
+                  <span className="text-[9px] font-bold tracking-[0.14em] text-white/45 tabular-nums group-hover:text-[#8CE0FF]">
+                    {chapter?.depth}
+                  </span>
+                </div>
+                <div>
+                  <span className="block font-heading text-sm leading-tight font-extrabold tracking-[-0.02em] text-white sm:text-base">
+                    {chapter?.short ?? service.title}
+                  </span>
+                  <span className="mt-1 block text-[9px] font-bold tracking-[0.14em] text-white/45 uppercase">
+                    Chapter {service.number}
+                  </span>
+                </div>
+                <span className="absolute right-3 bottom-3 size-1.5 rotate-45 bg-[#03AFF7] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              </a>
+            );
+          })}
+        </nav>
 
-        {/* Service Quick-Jump Anchor Bar */}
-        <div className="page-hero-stagger mt-5 flex gap-2 overflow-x-auto pb-2 sm:mt-6 sm:flex-wrap sm:overflow-visible">
-          {detailedServices.map((srv) => (
-            <a
-              key={srv.id}
-              href={`#${srv.id}`}
-              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-[#102A40]/12 bg-white px-4 py-2 text-[11px] font-bold text-[#102A40] transition-colors hover:border-[#03AFF7] hover:text-[#008FCB] sm:text-xs"
-            >
-              <span className="text-[#03AFF7]">{srv.number}</span>
-              <span>{srv.title}</span>
-            </a>
-          ))}
-        </div>
+        <p className="hero-fade mt-4 text-[9px] tracking-[0.14em] text-white/35 uppercase">
+          Depth scale illustrative · serving Northeast Georgia &amp; Upstate South
+          Carolina
+        </p>
       </div>
     </section>
   );
