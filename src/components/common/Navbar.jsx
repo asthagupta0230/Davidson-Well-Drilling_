@@ -121,34 +121,18 @@ export default function Navbar({ variant = "solid" }) {
     <header
       className={
         isHeroOverlay
-          ? "relative z-50 border-b border-white/10 bg-[#0A2233]/55 shadow-[0_26px_60px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+          ? "relative z-50"
           : "sticky top-0 z-50 border-b border-[#102A40]/10 bg-white/95 shadow-[0_12px_34px_-26px_rgba(16,42,64,0.5)] backdrop-blur-xl before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-[linear-gradient(90deg,#03AFF7_0%,#8CE0FF_42%,#008FCB_100%)]"
       }
     >
       {isHeroOverlay && (
-        <div className="hidden border-b border-white/[0.08] lg:block">
-          <div className="mx-auto flex h-9 max-w-[1320px] items-center justify-between gap-6 px-12 text-[9px] font-bold tracking-[0.2em] text-white/45 uppercase">
-            <span className="inline-flex items-center gap-2.5">
-              <span className="size-1 rounded-full bg-[#03AFF7]" />
-              Water wells · pumps · hydrofracturing · geothermal
-            </span>
-            <span className="inline-flex items-center gap-5">
-              <span className="font-mono tracking-[0.16em] text-white/40">
-                NE Georgia · Upstate SC
-              </span>
-              <a
-                href={companyInfo.phoneHref}
-                className="inline-flex items-center gap-1.5 tracking-[0.14em] text-white/70 transition-colors hover:text-white"
-              >
-                <Phone size={11} className="text-[#03AFF7]" aria-hidden="true" />
-                {companyInfo.phoneDisplay}
-              </a>
-            </span>
-          </div>
-        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[148px] bg-[linear-gradient(180deg,rgba(6,20,32,0.9)_0%,rgba(6,20,32,0.62)_46%,rgba(6,20,32,0.18)_78%,rgba(6,20,32,0)_100%)]"
+        />
       )}
 
-      <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-4 px-4 sm:gap-6 sm:px-8 lg:h-[84px] lg:gap-8 lg:px-12">
+      <div className="relative mx-auto flex h-[72px] max-w-[1320px] items-center justify-between gap-4 px-4 sm:gap-6 sm:px-8 lg:h-[88px] lg:gap-8 lg:px-12">
         {/* Zone 1: Brand Wordmark */}
         <Link
           to="/"
@@ -173,7 +157,10 @@ export default function Navbar({ variant = "solid" }) {
         </Link>
 
         {/* Zone 2: Desktop Navigation Links */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-8 lg:absolute lg:top-1/2 lg:left-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2"
+        >
           {primaryNavLinks.map((link) =>
             link.hasDropdown ? (
               <div
@@ -314,10 +301,20 @@ export default function Navbar({ variant = "solid" }) {
 
           <Link
             to="/request-estimate"
-            className="group inline-flex min-h-[44px] shrink-0 items-center gap-3 rounded-[4px] bg-[#03AFF7] py-2 pr-2 pl-5 text-xs font-extrabold tracking-[0.02em] text-[#102A40] shadow-[0_14px_30px_-14px_rgba(3,175,247,0.85)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8CE0FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7]"
+            className={`group inline-flex min-h-[44px] shrink-0 items-center gap-3 rounded-[4px] py-2 pr-2 pl-5 text-xs font-extrabold tracking-[0.02em] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] ${
+              isHeroOverlay
+                ? "border border-white/25 bg-white/[0.06] text-white backdrop-blur-md hover:-translate-y-0.5 hover:border-[#8CE0FF]/70 hover:bg-white/[0.12] hover:text-[#8CE0FF]"
+                : "bg-[#03AFF7] text-[#102A40] shadow-[0_14px_30px_-14px_rgba(3,175,247,0.85)] hover:-translate-y-0.5 hover:bg-[#8CE0FF]"
+            }`}
           >
             <span className="whitespace-nowrap">Request an Estimate</span>
-            <span className="grid size-7 place-items-center rounded-[3px] bg-[#0A2233] text-[#8CE0FF] transition-transform duration-300 group-hover:rotate-45">
+            <span
+              className={`grid size-7 place-items-center rounded-[3px] transition-transform duration-300 group-hover:rotate-45 ${
+                isHeroOverlay
+                  ? "bg-[#03AFF7] text-[#08202F]"
+                  : "bg-[#0A2233] text-[#8CE0FF]"
+              }`}
+            >
               <ArrowUpRight size={14} aria-hidden="true" />
             </span>
           </Link>
@@ -332,7 +329,7 @@ export default function Navbar({ variant = "solid" }) {
           onClick={() => setMenuOpen((open) => !open)}
           className={`grid size-11 shrink-0 place-items-center rounded-[4px] border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] lg:hidden ${
             isHeroOverlay
-              ? "border-white/25 bg-white/5 text-white hover:border-[#03AFF7]"
+              ? "border-white/25 bg-white/[0.06] text-white backdrop-blur-md hover:border-[#8CE0FF]"
               : "border-[#102A40]/15 bg-[#F2F8FC] text-[#102A40] hover:border-[#03AFF7]"
           }`}
         >
