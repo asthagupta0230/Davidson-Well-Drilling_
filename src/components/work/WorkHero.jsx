@@ -28,7 +28,7 @@ export default function WorkHero() {
   return (
     <section
       ref={heroRef}
-      className="relative overflow-hidden bg-[#102A40] pt-9 pb-8 text-white sm:pt-12 sm:pb-10"
+      className="relative overflow-hidden bg-[#102A40] pt-[88px] pb-8 text-white sm:pt-[92px] sm:pb-10 lg:pt-[108px]"
     >
       <div
         aria-hidden="true"

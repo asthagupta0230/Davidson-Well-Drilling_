@@ -13,7 +13,7 @@ export default function RequestEstimate() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#102A40]">
-      <Navbar variant="solid" />
+      <Navbar variant="overlay" />
       <main>
         <EstimateHero />
 

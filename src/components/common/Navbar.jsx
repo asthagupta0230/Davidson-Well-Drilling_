@@ -38,12 +38,37 @@ export default function Navbar({ variant = "solid" }) {
   const [servicesHovered, setServicesHovered] = useState(false);
   const [servicesPinned, setServicesPinned] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
   const servicesBtnRef = useRef(null);
   const location = useLocation();
 
   const isHeroOverlay = variant === "hero";
+  const isPageOverlay = variant === "overlay";
   const servicesOpen = servicesHovered || servicesPinned;
+
+  /* Fixed overlay headers turn solid once the hero has scrolled away. */
+  useEffect(() => {
+    if (!isPageOverlay) return undefined;
+
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 28);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(read);
+    };
+
+    read();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [isPageOverlay]);
+
+  const onDark = isHeroOverlay || (isPageOverlay && !scrolled);
 
   const closeServices = () => {
     setServicesHovered(false);
@@ -103,11 +128,21 @@ export default function Navbar({ variant = "solid" }) {
     }
   };
 
+  const headerClass = isHeroOverlay
+    ? "relative z-50"
+    : isPageOverlay
+      ? `fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
+          scrolled
+            ? "border-b border-[#102A40]/10 bg-white/95 shadow-[0_14px_36px_-28px_rgba(16,42,64,0.55)] backdrop-blur-xl before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-[linear-gradient(90deg,#03AFF7_0%,#8CE0FF_42%,#008FCB_100%)]"
+            : "border-b border-transparent bg-transparent"
+        }`
+      : "sticky top-0 z-50 border-b border-[#102A40]/10 bg-white/95 shadow-[0_12px_34px_-26px_rgba(16,42,64,0.5)] backdrop-blur-xl before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-[linear-gradient(90deg,#03AFF7_0%,#8CE0FF_42%,#008FCB_100%)]";
+
   const linkShell =
-    "group relative inline-flex shrink-0 items-center gap-1.5 py-2 text-[12.5px] font-semibold tracking-[0.01em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#03AFF7]";
+    "group relative inline-flex shrink-0 items-center gap-1.5 py-2 text-[10.5px] font-extrabold tracking-[0.16em] uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#03AFF7] xl:text-[11px]";
 
   const underline = (active, overlay) =>
-    `pointer-events-none absolute inset-x-0 -bottom-1 h-[2px] origin-left rounded-full transition-[transform,opacity] duration-300 ${
+    `pointer-events-none absolute inset-x-0 -bottom-[3px] h-[2px] origin-left rounded-full transition-[transform,opacity] duration-300 ${
       active
         ? "scale-x-100 opacity-100"
         : "scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100"
@@ -118,17 +153,11 @@ export default function Navbar({ variant = "solid" }) {
     }`;
 
   return (
-    <header
-      className={
-        isHeroOverlay
-          ? "relative z-50"
-          : "sticky top-0 z-50 border-b border-[#102A40]/10 bg-white/95 shadow-[0_12px_34px_-26px_rgba(16,42,64,0.5)] backdrop-blur-xl before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:bg-[linear-gradient(90deg,#03AFF7_0%,#8CE0FF_42%,#008FCB_100%)]"
-      }
-    >
-      {isHeroOverlay && (
+    <header className={headerClass}>
+      {onDark && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[148px] bg-[linear-gradient(180deg,rgba(6,20,32,0.9)_0%,rgba(6,20,32,0.62)_46%,rgba(6,20,32,0.18)_78%,rgba(6,20,32,0)_100%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[152px] bg-[linear-gradient(180deg,rgba(6,20,32,0.88)_0%,rgba(6,20,32,0.58)_48%,rgba(6,20,32,0.14)_80%,rgba(6,20,32,0)_100%)]"
         />
       )}
 
@@ -138,17 +167,17 @@ export default function Navbar({ variant = "solid" }) {
           to="/"
           aria-label="Davidson Well Drilling, Inc. home"
           className={`flex shrink-0 items-center gap-3 whitespace-nowrap rounded-md py-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#03AFF7] ${
-            isHeroOverlay ? "text-white" : "text-[#102A40]"
+            onDark ? "text-white" : "text-[#102A40]"
           }`}
         >
-          <BrandMark overlay={isHeroOverlay} />
+          <BrandMark overlay={onDark} />
           <span className="leading-none">
             <span className="block font-heading text-[13px] font-extrabold tracking-[0.13em] sm:text-[14px]">
               {companyInfo.shortName}
             </span>
             <small
               className={`mt-1.5 block font-sans text-[7.5px] font-bold tracking-[0.26em] ${
-                isHeroOverlay ? "text-white/55" : "text-[#008FCB]"
+                onDark ? "text-white/55" : "text-[#008FCB]"
               }`}
             >
               {companyInfo.subtitle}
@@ -159,7 +188,7 @@ export default function Navbar({ variant = "solid" }) {
         {/* Zone 2: Desktop Navigation Links */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-8 lg:absolute lg:top-1/2 lg:left-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2"
+          className="hidden items-center gap-6 lg:absolute lg:top-1/2 lg:left-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2 xl:gap-8"
         >
           {primaryNavLinks.map((link) =>
             link.hasDropdown ? (
@@ -179,13 +208,13 @@ export default function Navbar({ variant = "solid" }) {
                   onClick={handleServicesToggle}
                   onKeyDown={handleServicesKeyDown}
                   className={`${linkShell} ${
-                    isHeroOverlay
+                    onDark
                       ? isServicesActive || servicesOpen
                         ? "text-white"
-                        : "text-white/75 hover:text-white"
+                        : "text-white/70 hover:text-white"
                       : isServicesActive || servicesOpen
                         ? "text-[#008FCB]"
-                        : "text-[#102A40]/75 hover:text-[#008FCB]"
+                        : "text-[#102A40]/70 hover:text-[#008FCB]"
                   }`}
                 >
                   <span>{link.label}</span>
@@ -198,7 +227,7 @@ export default function Navbar({ variant = "solid" }) {
                   />
                   <span
                     aria-hidden="true"
-                    className={underline(isServicesActive || servicesOpen, isHeroOverlay)}
+                    className={underline(isServicesActive || servicesOpen, onDark)}
                   />
                 </button>
 
@@ -209,7 +238,7 @@ export default function Navbar({ variant = "solid" }) {
                     aria-label="Services submenu"
                     className="absolute top-full left-0 pt-4"
                   >
-                    <div className="w-[330px] overflow-hidden rounded-[6px] border border-[#102A40]/12 bg-white p-2 text-[#102A40] shadow-[0_28px_60px_-20px_rgba(16,42,64,0.35)]">
+                    <div className="w-[344px] overflow-hidden rounded-[6px] border border-[#102A40]/12 bg-white p-2 text-[#102A40] shadow-[0_28px_60px_-20px_rgba(16,42,64,0.35)]">
                       <div className="flex items-center justify-between border-b border-[#102A40]/10 px-3 pt-2 pb-2.5">
                         <span className="text-[9px] font-extrabold tracking-[0.18em] text-[#008FCB] uppercase">
                           Core services
@@ -244,6 +273,19 @@ export default function Navbar({ variant = "solid" }) {
                           </li>
                         ))}
                       </ul>
+
+                      <div className="mt-2 flex items-center justify-between gap-3 border-t border-[#102A40]/10 px-3 pt-2.5 pb-1">
+                        <span className="text-[8px] font-extrabold tracking-[0.18em] text-[#142B3D]/40 uppercase">
+                          Est. 1973 · NE Georgia
+                        </span>
+                        <a
+                          href={companyInfo.phoneHref}
+                          className="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-[#102A40] tabular-nums transition-colors hover:text-[#008FCB]"
+                        >
+                          <Phone size={11} aria-hidden="true" className="text-[#03AFF7]" />
+                          {companyInfo.phoneDisplay}
+                        </a>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -255,13 +297,13 @@ export default function Navbar({ variant = "solid" }) {
                 end={link.to === "/"}
                 className={({ isActive }) =>
                   `${linkShell} ${
-                    isHeroOverlay
+                    onDark
                       ? isActive
                         ? "text-white"
-                        : "text-white/75 hover:text-white"
+                        : "text-white/70 hover:text-white"
                       : isActive
                         ? "text-[#008FCB]"
-                        : "text-[#102A40]/75 hover:text-[#008FCB]"
+                        : "text-[#102A40]/70 hover:text-[#008FCB]"
                   }`
                 }
               >
@@ -270,7 +312,7 @@ export default function Navbar({ variant = "solid" }) {
                     {link.label}
                     <span
                       aria-hidden="true"
-                      className={underline(isActive, isHeroOverlay)}
+                      className={underline(isActive, onDark)}
                     />
                   </>
                 )}
@@ -284,12 +326,12 @@ export default function Navbar({ variant = "solid" }) {
           <a
             href={companyInfo.phoneHref}
             className={`group hidden flex-col items-end gap-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#03AFF7] xl:flex ${
-              isHeroOverlay ? "text-white" : "text-[#102A40]"
+              onDark ? "text-white" : "text-[#102A40]"
             }`}
           >
             <span
               className={`text-[8px] font-extrabold tracking-[0.2em] uppercase transition-colors group-hover:text-[#03AFF7] ${
-                isHeroOverlay ? "text-white/45" : "text-[#102A40]/45"
+                onDark ? "text-white/45" : "text-[#102A40]/45"
               }`}
             >
               Call the office
@@ -301,8 +343,8 @@ export default function Navbar({ variant = "solid" }) {
 
           <Link
             to="/request-estimate"
-            className={`group inline-flex min-h-[44px] shrink-0 items-center gap-3 rounded-[4px] py-2 pr-2 pl-5 text-xs font-extrabold tracking-[0.02em] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] ${
-              isHeroOverlay
+            className={`group inline-flex min-h-[44px] shrink-0 items-center gap-3 rounded-[4px] py-2 pr-2 pl-5 text-[11px] font-extrabold tracking-[0.02em] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] ${
+              onDark
                 ? "border border-white/25 bg-white/[0.06] text-white backdrop-blur-md hover:-translate-y-0.5 hover:border-[#8CE0FF]/70 hover:bg-white/[0.12] hover:text-[#8CE0FF]"
                 : "bg-[#03AFF7] text-[#102A40] shadow-[0_14px_30px_-14px_rgba(3,175,247,0.85)] hover:-translate-y-0.5 hover:bg-[#8CE0FF]"
             }`}
@@ -310,7 +352,7 @@ export default function Navbar({ variant = "solid" }) {
             <span className="whitespace-nowrap">Request an Estimate</span>
             <span
               className={`grid size-7 place-items-center rounded-[3px] transition-transform duration-300 group-hover:rotate-45 ${
-                isHeroOverlay
+                onDark
                   ? "bg-[#03AFF7] text-[#08202F]"
                   : "bg-[#0A2233] text-[#8CE0FF]"
               }`}
@@ -328,7 +370,7 @@ export default function Navbar({ variant = "solid" }) {
           aria-controls="mobile-nav-panel"
           onClick={() => setMenuOpen((open) => !open)}
           className={`grid size-11 shrink-0 place-items-center rounded-[4px] border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#03AFF7] lg:hidden ${
-            isHeroOverlay
+            onDark
               ? "border-white/25 bg-white/[0.06] text-white backdrop-blur-md hover:border-[#8CE0FF]"
               : "border-[#102A40]/15 bg-[#F2F8FC] text-[#102A40] hover:border-[#03AFF7]"
           }`}

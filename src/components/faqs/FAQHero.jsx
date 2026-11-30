@@ -37,7 +37,7 @@ export default function FAQHero() {
         />
       </svg>
 
-      <div className="relative mx-auto max-w-[1320px] px-4 pt-12 pb-14 sm:px-8 sm:pt-16 sm:pb-16 lg:px-12 lg:pt-20 lg:pb-20">
+      <div className="relative mx-auto max-w-[1320px] px-4 pt-[88px] pb-14 sm:px-8 sm:pt-[92px] sm:pb-16 lg:px-12 lg:pt-[108px] lg:pb-20">
         <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             <div className="page-hero-stagger inline-flex items-center gap-2.5 text-[9px] font-extrabold tracking-[0.24em] text-[#8CE0FF] uppercase sm:text-[10px]">

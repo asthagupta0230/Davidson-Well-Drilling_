@@ -16,7 +16,7 @@ export default function Services() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#15334e]">
-      <Navbar variant="solid" />
+      <Navbar variant="overlay" />
       <main>
         <ServicesHero />
         <DepthRail chapters={serviceChapters} />

@@ -44,7 +44,7 @@ export default function ServicesHero() {
       </div>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(16,42,64,.62)_0%,rgba(16,42,64,.36)_48%,rgba(16,42,64,.94)_100%)]" />
 
-      <div className="relative mx-auto max-w-[1280px] px-4 pt-10 pb-8 sm:px-8 sm:pt-14 lg:px-12 lg:pt-20">
+      <div className="relative mx-auto max-w-[1280px] px-4 pt-[88px] pb-8 sm:px-8 sm:pt-[92px] lg:px-12 lg:pt-[108px]">
         <div className="hero-fade flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-5 text-[9px] font-extrabold tracking-[0.22em] text-white/70 uppercase sm:text-[10px]">
           <span className="inline-flex items-center gap-3">
             <span className="h-px w-7 bg-[#03AFF7]" />

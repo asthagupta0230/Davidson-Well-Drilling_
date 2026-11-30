@@ -44,9 +44,9 @@ export default function ServiceArea() {
               </span>
             </h2>
 
-            <p className="region-item mt-4 max-w-[500px] text-sm leading-[1.8] text-white/70">
-              Local bedrock knowledge built through field work in the region
-              since {companyInfo.established}.
+            <p className="region-item mt-4 max-w-[420px] text-[13px] leading-[1.8] text-white/65">
+              Local bedrock knowledge, built in the field since{" "}
+              {companyInfo.established}.
             </p>
 
             {/* Two compact region tickets */}
@@ -66,8 +66,8 @@ export default function ServiceArea() {
                     <span className="mt-0.5 block font-heading text-sm leading-tight font-extrabold text-white">
                       {region}
                     </span>
-                    <span className="mt-1 block text-[10px] leading-snug text-white/55">
-                      Wells, pumps &amp; loops
+                    <span className="mt-1 block text-[10px] leading-snug text-white/50">
+                      Wells · pumps · loops
                     </span>
                   </span>
                 </div>
