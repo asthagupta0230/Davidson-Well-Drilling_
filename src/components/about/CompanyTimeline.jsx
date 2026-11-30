@@ -1,52 +1,129 @@
+import { useRef } from "react";
+import { useGsapContext } from "../../animations/pageAnimations.js";
+
+const milestones = [
+  {
+    year: "1973",
+    label: "Established",
+    title: "Davidson Well Drilling, Inc. founded",
+    detail: "Fresh water well drilling and groundwater service.",
+    tone: "light",
+  },
+  {
+    year: "50+ YRS",
+    label: "Regional continuity",
+    title: "Northeast Georgia & Upstate South Carolina",
+    detail: "Regional bedrock and groundwater experience.",
+    tone: "blue",
+  },
+  {
+    year: "TODAY",
+    label: "Full-scope capabilities",
+    title: "Water wells, pumps, hydrofracturing & geothermal loops",
+    detail: "Water wells, pumps, hydrofracturing, and geothermal loops.",
+    tone: "dark",
+  },
+];
+
+const tones = {
+  light:
+    "border-[#102A40]/12 bg-white text-[#102A40] hover:border-[#03AFF7]/50 shadow-[0_14px_32px_rgba(16,42,64,.06)]",
+  blue: "border-transparent bg-[#008FCB] text-white hover:bg-[#0079AC]",
+  dark: "border-transparent bg-[#102A40] text-white hover:bg-[#142B3D]",
+};
+
 export default function CompanyTimeline() {
-  const milestones = [
-    {
-      year: "1973",
-      label: "ESTABLISHED",
-      title: "Davidson Well Drilling, Inc. Founded",
-      detail: "Fresh water well drilling and groundwater service.",
-    },
-    {
-      year: "50+ YRS",
-      label: "REGIONAL CONTINUITY",
-      title: "Northeast Georgia & Upstate South Carolina",
-      detail: "Regional bedrock and groundwater experience.",
-    },
-    {
-      year: "TODAY",
-      label: "FULL-SCOPE CAPABILITIES",
-      title: "Water Wells, Pumps, Hydrofracturing & Geothermal Loops",
-      detail: "Water wells, pumps, hydrofracturing, and geothermal loops.",
-    },
-  ];
+  const sectionRef = useRef(null);
+
+  useGsapContext(sectionRef, ({ gsap, prefersReducedMotion, scope }) => {
+    if (prefersReducedMotion) return;
+
+    gsap.from(scope.querySelectorAll(".ledger-item"), {
+      opacity: 0,
+      y: 26,
+      duration: 0.7,
+      stagger: 0.11,
+      ease: "power3.out",
+      scrollTrigger: { trigger: scope, start: "top 80%", once: true },
+    });
+  });
 
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-18">
+    <section
+      ref={sectionRef}
+      className="relative overflow-hidden bg-[#F2F8FC] py-14 sm:py-16"
+    >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-12">
-        <span className="text-[10px] font-bold tracking-[0.18em] text-[#03AFF7] uppercase">
-          HERITAGE &amp; CONTINUITY
-        </span>
-        <h2 className="mt-2 font-heading text-[clamp(30px,4.5vw,52px)] font-extrabold leading-[1] tracking-[-0.05em] text-[#102A40]">
-          Five decades in the field.
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#102A40]/12 pb-5">
+          <div>
+            <span className="inline-flex items-center gap-3 text-[9px] font-extrabold tracking-[0.2em] text-[#008FCB] uppercase sm:text-[10px]">
+              <span className="h-px w-6 bg-[#03AFF7]" />
+              Heritage &amp; continuity
+            </span>
+            <h2 className="mt-3 font-heading text-[clamp(28px,3.8vw,46px)] leading-[1] font-extrabold tracking-[-0.05em] text-[#102A40]">
+              Five decades in the field.
+            </h2>
+          </div>
+          <span className="font-mono text-[9px] font-bold tracking-[0.16em] text-[#142B3D]/45 uppercase">
+            1973 — Today
+          </span>
+        </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        {/* Stepped ledger: each record sits a step lower */}
+        <div className="mt-7 grid grid-cols-1 gap-3 sm:mt-9 sm:grid-cols-3 sm:gap-4">
           {milestones.map((item, index) => (
-            <article key={item.year} className="group relative overflow-hidden rounded-[16px] border border-[#102A40]/10 bg-[#F2F8FC] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#03AFF7]/45 hover:shadow-[0_16px_38px_rgba(16,42,64,.09)] sm:p-6">
-              <span className="absolute top-0 right-0 h-1 w-full origin-left scale-x-0 bg-[#03AFF7] transition-transform duration-500 group-hover:scale-x-100" />
-              <span className="text-[9px] font-extrabold tracking-[0.16em] text-[#008FCB] uppercase">
-                {item.label}
-              </span>
-              <p className="mt-3 font-display text-4xl font-bold tracking-[-0.06em] text-[#008FCB] sm:text-5xl">
+            <article
+              key={item.year}
+              className={`ledger-item group relative flex flex-col justify-between rounded-[8px] border p-4 transition-all duration-300 hover:-translate-y-1 sm:p-5 ${
+                tones[item.tone]
+              } ${index === 1 ? "sm:mt-7" : ""} ${index === 2 ? "sm:mt-14" : ""}`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span
+                  className={`text-[9px] font-extrabold tracking-[0.18em] uppercase ${
+                    item.tone === "light" ? "text-[#008FCB]" : "text-[#8CE0FF]"
+                  }`}
+                >
+                  {item.label}
+                </span>
+                <span
+                  className={`font-mono text-[9px] font-bold tabular-nums ${
+                    item.tone === "light" ? "text-[#142B3D]/35" : "text-white/50"
+                  }`}
+                >
+                  0{index + 1}
+                </span>
+              </div>
+
+              <p
+                className={`mt-5 font-display text-[clamp(30px,3.4vw,42px)] leading-[0.95] font-bold tracking-[-0.05em] ${
+                  item.tone === "light" ? "text-[#008FCB]" : "text-white"
+                }`}
+              >
                 {item.year}
               </p>
-              <h3 className="mt-3 font-heading text-base font-extrabold leading-snug text-[#102A40] sm:text-lg">
+
+              <h3
+                className={`mt-2 max-w-[260px] font-heading text-[13px] leading-snug font-extrabold sm:text-sm ${
+                  item.tone === "light" ? "text-[#102A40]" : "text-white"
+                }`}
+              >
                 {item.title}
               </h3>
-              <p className="mt-2 text-xs leading-[1.65] text-[#142B3D]/75 sm:text-sm">
+              <p
+                className={`mt-2 text-[11px] leading-[1.65] sm:text-xs ${
+                  item.tone === "light" ? "text-[#142B3D]/70" : "text-white/70"
+                }`}
+              >
                 {item.detail}
               </p>
-              <span className="absolute right-5 bottom-5 font-mono text-[10px] font-bold text-[#102A40]/35">0{index + 1}</span>
+
+              <span
+                aria-hidden="true"
+                className={`mt-5 block h-px w-full ${
+                  item.tone === "light" ? "bg-[#03AFF7]/25" : "bg-white/25"
+                }`}
+              />
             </article>
           ))}
         </div>
