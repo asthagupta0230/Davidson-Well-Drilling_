@@ -158,7 +158,7 @@ export default function About() {
               href={company.mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex min-h-9 items-center gap-2 text-[0.8125rem] font-medium text-ink underline decoration-line underline-offset-4 hover:text-ink hover:decoration-brand"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 text-[0.8125rem] font-medium text-ink underline decoration-line underline-offset-4 hover:text-ink hover:decoration-brand"
             >
               Get directions
               <ArrowUpRight size={13} />

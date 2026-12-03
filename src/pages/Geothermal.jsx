@@ -38,11 +38,11 @@ const faqs = [
     answer:
       "Yes — coordination with the geothermal or HVAC contractor is part of a ground-loop project. Call to talk through the sequence, site access and what each part of the team is responsible for.",
   },
-        {
-        question: "Will geothermal reduce my energy bills?",
-        answer:
-          "That depends on the building, the system design and how the property is used. Ask your geothermal or HVAC contractor for an assessment. For any federal, state or utility program, check the current terms directly with the program before relying on them.",
-      },
+  {
+    question: "Will geothermal reduce my energy bills?",
+    answer:
+      "That depends on the building, the system design and how the property is used. Ask your geothermal or HVAC contractor for an assessment. For any federal, state or utility program, check the current terms directly with the program before relying on them.",
+  },
   {
     question: "What does a ground loop cost?",
     answer:

@@ -9,7 +9,7 @@ const groups = [
     number: "01",
     title: "You need a water supply",
     intro: "A new home, a property without a well, or a system that has to be planned from the ground up.",
-    links: [{ label: "Water wells & well systems", to: "/services/water-wells", note: "Residential and commercial" }],
+    links: [{ label: "Residential water wells", to: "/services/water-wells", note: "Wells and well systems" }],
     extra: "Start with the property location, what the water has to serve, and any site details you already know.",
   },
   {
@@ -33,7 +33,7 @@ const groups = [
     number: "04",
     title: "You’re planning a commercial project",
     intro: "A business, farm or property with water demand and site work beyond a single household system.",
-    links: [{ label: "Commercial water wells & systems", to: "/services/water-wells#commercial", note: "Planned around the property" }],
+    links: [{ label: "Commercial water systems", to: "/services/commercial", note: "Businesses, farms and larger properties" }],
     extra: "Bring the intended use, the property layout, and anyone else involved in the project.",
   },
   {
@@ -46,8 +46,11 @@ const groups = [
   {
     number: "06",
     title: "You need ground work or a well closed",
-    intro: "Trenching, excavation, or permanently abandoning a well that is no longer in use.",
-    links: [{ label: "Trenching, excavating & abandonment", to: "/services/site-work", note: "Site-specific work" }],
+    intro: "Trenching and excavation, or permanently closing a well that is no longer in use.",
+    links: [
+      { label: "Trenching & excavation", to: "/services/site-work", note: "Lines, access and site work" },
+      { label: "Well abandonment", to: "/services/well-abandonment", note: "Closing an unused well" },
+    ],
     extra: "Describe the route, the purpose and the site access. Requirements vary by property and by state.",
   },
 ];

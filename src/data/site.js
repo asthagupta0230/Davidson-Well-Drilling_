@@ -21,8 +21,13 @@ export const company = {
 export const navServices = [
   {
     slug: "water-wells",
-    title: "Water wells & systems",
-    short: "New residential and commercial wells, and the system around them.",
+    title: "Residential water wells",
+    short: "New wells for homes, and the system around them.",
+  },
+  {
+    slug: "commercial",
+    title: "Commercial water systems",
+    short: "Wells and systems for businesses, farms and larger properties.",
   },
   {
     slug: "pumps",
@@ -41,41 +46,13 @@ export const navServices = [
   },
   {
     slug: "site-work",
-    title: "Trenching, excavating & abandonment",
-    short: "Site work, line trenches and closing an unused well.",
-  },
-];
-
-export const scenarios = [
-  {
-    title: "I need a well for a new property.",
-    note: "New construction, land, or a property without a dependable supply.",
-    to: "/services/water-wells",
+    title: "Trenching & excavation",
+    short: "Line trenches, site access and ground work.",
   },
   {
-    title: "My well is producing less water.",
-    note: "Output has dropped, or it never kept up with demand.",
-    to: "/services/hydro-fracturing",
-  },
-  {
-    title: "I need pump sales or service.",
-    note: "No water, low pressure, or a pump that isn’t acting right.",
-    to: "/services/pumps",
-  },
-  {
-    title: "I’m planning a commercial water system.",
-    note: "A business, farm, or property with larger demand.",
-    to: "/services/water-wells#commercial",
-  },
-  {
-    title: "I’m exploring geothermal.",
-    note: "A ground-loop project, working with your HVAC contractor.",
-    to: "/services/geothermal",
-  },
-  {
-    title: "I need trenching, excavation, or well abandonment.",
-    note: "Site work, line trenches, or permanently closing a well.",
-    to: "/services/site-work",
+    slug: "well-abandonment",
+    title: "Well abandonment",
+    short: "Permanent closure of a well that is no longer in use.",
   },
 ];
 

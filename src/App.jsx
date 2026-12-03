@@ -5,10 +5,12 @@ import { SiteFooter } from "./components/SiteFooter.jsx";
 import Home from "./pages/Home.jsx";
 import ServicesLanding from "./pages/Services.jsx";
 import WaterWells from "./pages/WaterWells.jsx";
+import Commercial from "./pages/Commercial.jsx";
 import Pumps from "./pages/Pumps.jsx";
 import HydroFracturing from "./pages/HydroFracturing.jsx";
 import Geothermal from "./pages/Geothermal.jsx";
 import SiteWork from "./pages/SiteWork.jsx";
+import WellAbandonment from "./pages/WellAbandonment.jsx";
 import Products from "./pages/Products.jsx";
 import About from "./pages/About.jsx";
 import Faqs from "./pages/Faqs.jsx";
@@ -20,10 +22,12 @@ const routes = {
   "/": Home,
   "/services": ServicesLanding,
   "/services/water-wells": WaterWells,
+  "/services/commercial": Commercial,
   "/services/pumps": Pumps,
   "/services/hydro-fracturing": HydroFracturing,
   "/services/geothermal": Geothermal,
   "/services/site-work": SiteWork,
+  "/services/well-abandonment": WellAbandonment,
   "/products": Products,
   "/about": About,
   "/faqs": Faqs,

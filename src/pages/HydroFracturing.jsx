@@ -117,10 +117,9 @@ export default function HydroFracturing() {
           <div className="relative overflow-hidden rounded-lg bg-ink p-7 text-paper sm:p-9">
             <Contours className="pointer-events-none absolute inset-0 h-full w-full text-brand-bright/15" />
             <div className="relative">
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-brand-bright">A careful promise</p>
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-brand-bright">A careful answer</p>
               <p className="mt-4 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] leading-[1.15] text-paper">
-                “A new well may not be the only option. Ask Davidson whether hydro-fracturing could be appropriate for
-                your well.”
+                A new well may not be the only option. Ask whether hydro-fracturing could be appropriate for your well.
               </p>
               <p className="mt-5 text-[0.875rem] leading-7 text-paper/65">
                 No success rate is published here, because results depend on the well and the ground around it. What
@@ -155,7 +154,7 @@ export default function HydroFracturing() {
             <ol className="border-t border-line/40">
               {steps.map((step, index) => (
                 <li key={step.title} className="grid gap-3 border-b border-line/40 py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
-                  <span className="rule-num text-sm text-ink-bright">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="rule-num text-sm text-brand-bright">{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="font-display text-xl leading-snug text-paper sm:text-2xl">{step.title}</h3>
                     <p className="mt-2 max-w-xl text-[0.875rem] leading-7 text-paper/70">{step.copy}</p>

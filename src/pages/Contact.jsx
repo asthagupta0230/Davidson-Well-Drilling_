@@ -57,7 +57,7 @@ export default function Contact() {
               <p className="mt-1 text-sm text-paper/70">Toll-free {company.tollFree}</p>
               <a
                 href={`mailto:${company.email}`}
-                className="mt-5 flex min-h-9 items-center gap-2 break-all text-[0.8125rem] text-paper/70 underline decoration-paper/20 underline-offset-4 transition-colors hover:text-paper"
+                className="mt-5 flex min-h-11 items-center gap-2 break-all text-[0.8125rem] text-paper/70 underline decoration-paper/20 underline-offset-4 transition-colors hover:text-paper"
               >
                 <Mail size={14} className="shrink-0 text-brand-bright" />
                 {company.email}

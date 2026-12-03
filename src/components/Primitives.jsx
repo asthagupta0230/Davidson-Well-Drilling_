@@ -227,7 +227,7 @@ export function CtaBand({
           <p className="mt-3 text-sm text-paper/65">Toll-free {company.tollFree}</p>
           <a
             href={`mailto:${company.email}`}
-            className="mt-5 inline-flex items-center gap-2 text-sm text-paper/75 underline decoration-paper/20 underline-offset-4 transition-colors hover:text-paper"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm text-paper/75 underline decoration-paper/20 underline-offset-4 transition-colors hover:text-paper"
           >
             <Mail size={15} /> {company.email}
           </a>

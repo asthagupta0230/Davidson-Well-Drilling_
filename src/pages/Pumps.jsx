@@ -160,7 +160,7 @@ export default function Pumps() {
             </div>
             <figcaption className="mt-3 flex items-start gap-3 text-xs leading-5 text-ink/70">
               <span className="mt-2 h-px w-5 shrink-0 bg-brand" aria-hidden="true" />
-              The wellhead is where the service conversation usually starts. Illustrative image.
+              Pump controls and pressure equipment inside a pump house. Illustrative image.
             </figcaption>
           </figure>
         </div>

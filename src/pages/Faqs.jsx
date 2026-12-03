@@ -22,7 +22,7 @@ export default function Faqs() {
             label="Still wondering?"
             items={["Call and describe the situation", "No service name required", "Ask what information would help"]}
             footer={
-              <a href={company.phoneHref} className="flex min-h-10 items-center gap-2 font-display text-xl text-ink">
+              <a href={company.phoneHref} className="flex min-h-11 items-center gap-2 font-display text-xl text-ink">
                 <Phone size={17} className="text-brand" />
                 {company.phone}
               </a>
@@ -37,7 +37,7 @@ export default function Faqs() {
             <a
               key={group.id}
               href={`#${group.id}`}
-              className="inline-flex min-h-10 items-center rounded-full border border-line bg-paper px-4 text-[0.75rem] font-medium text-ink/70 transition-colors hover:border-line hover:text-ink"
+              className="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-4 text-[0.75rem] font-medium text-ink/70 transition-colors hover:border-line hover:text-ink"
             >
               {group.label}
             </a>

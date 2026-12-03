@@ -7,7 +7,7 @@ const faqs = [
   {
     question: "Do you drill both residential and commercial wells?",
     answer:
-      "Yes. Residential and commercial water wells and well systems are listed services. Call with the property type and intended use so the conversation starts with the right questions.",
+      "Yes. Davidson lists residential and commercial water wells and well systems. This page covers residential work; commercial systems have their own page, with the questions that come with larger demand.",
   },
   {
     question: "What affects how long a well project takes?",
@@ -30,23 +30,23 @@ export default function WaterWells() {
   return (
     <>
       <Seo
-        title="Water Wells & Well Systems | Davidson Well Drilling"
-        description="Residential and commercial water wells and well systems in Northeast Georgia and Western South Carolina. What Davidson does, what to prepare, and how to ask about a property."
+        title="Residential Water Wells & Well Systems | Davidson Well Drilling"
+        description="Residential water wells and well systems in Northeast Georgia and Western South Carolina. What Davidson does, what to prepare, and how to ask about a property."
       />
       <PageHero
-        eyebrow="Water wells & well systems"
+        eyebrow="Residential water wells"
         title={
           <>
             A well that fits the property, <em className="italic text-brand">not just the hole.</em>
           </>
         }
-        lead="Residential and commercial water wells, with the pump, controls and piping that turn a drilled well into a working water system."
+        lead="Water wells and well systems for homes and the land around them — with the pump, controls and piping that turn a drilled well into a working supply."
         aside={
           <AsideCard
             items={[
-              "Residential water wells",
-              "Commercial wells and systems",
-              "Pumps and system equipment",
+              "New wells for homes",
+              "Well systems and equipment",
+              "Pumps and controls",
               "Trenching and site work",
             ]}
             footer={<ArrowLink to="/contact">Ask about a property</ArrowLink>}
@@ -131,48 +131,25 @@ export default function WaterWells() {
       </Section>
 
       <Section tone="sand" id="commercial">
-        <SectionHead
-          eyebrow="Residential & commercial"
-          title="Two kinds of demand."
-          lead="The same ground, the same equipment, a different set of questions. Commercial work is planned around what the property actually does."
-        />
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <div className="rounded-lg border border-line bg-paper p-6 sm:p-8">
-            <p className="text-[0.625rem] font-semibold uppercase tracking-[0.17em] text-ink/70">Residential</p>
-            <h3 className="mt-4 font-display text-2xl leading-tight text-ink sm:text-3xl">For a home and the land around it.</h3>
-            <p className="mt-3 text-[0.9375rem] leading-7 text-ink/70">
-              A household well has to serve daily use without surprises, and fit the practical realities of the property:
-              access for the rig, the building location, and where the line can run.
+        <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-2xl">
+            <Eyebrow>Commercial work</Eyebrow>
+            <h2 className="mt-4 text-[clamp(2rem,3.8vw,3rem)] leading-[1.04] text-ink">
+              Water for a business, farm or larger property.
+            </h2>
+            <p className="mt-4 text-base leading-7 text-ink/70">
+              Commercial systems are planned around demand, site layout and the trades involved. They have their own
+              page, with the questions that come with larger properties.
             </p>
-            <ul className="mt-6 space-y-2.5 border-t border-line pt-5 text-[0.875rem] leading-6 text-ink/70">
-              {["New construction or a property without a well", "Replacing a well that no longer fits", "A pump or system that needs attention"].map(
-                (item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <span className="mt-2.5 size-1 shrink-0 rounded-full bg-brand" />
-                    {item}
-                  </li>
-                ),
-              )}
-            </ul>
           </div>
-
-          <div className="rounded-lg bg-ink p-6 text-paper sm:p-8">
-            <p className="text-[0.625rem] font-semibold uppercase tracking-[0.17em] text-paper/65">Commercial</p>
-            <h3 className="mt-4 font-display text-2xl leading-tight text-paper sm:text-3xl">For a business, farm or larger property.</h3>
-            <p className="mt-3 text-[0.9375rem] leading-7 text-paper/70">
-              Commercial demand, site layout and the work around the well all carry more weight. The system has to be
-              planned around the property’s operation, not a household’s routine.
-            </p>
-            <ul className="mt-6 space-y-2.5 border-t border-line/40 pt-5 text-[0.875rem] leading-6 text-paper/75">
-              {["Water for a business or agricultural use", "Multiple buildings or points of use", "Site work coordinated with other trades"].map(
-                (item) => (
-                  <li key={item} className="flex gap-2.5">
-                    <span className="mt-2.5 size-1 shrink-0 rounded-full bg-brand-bright" />
-                    {item}
-                  </li>
-                ),
-              )}
-            </ul>
+          <div className="flex flex-wrap gap-4 lg:justify-end">
+            <Button to="/services/commercial" variant="ink">
+              Commercial water systems
+              <ArrowUpRight size={16} />
+            </Button>
+            <Button to="/services/site-work" variant="outline">
+              Trenching &amp; excavation
+            </Button>
           </div>
         </div>
       </Section>

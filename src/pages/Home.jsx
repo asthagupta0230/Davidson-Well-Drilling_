@@ -1,60 +1,87 @@
 import { Link } from "../lib/router.jsx";
 import { Seo, Section, SectionHead, Eyebrow, Button, ArrowLink, Reveal, FaqList, CtaBand, Container } from "../components/Primitives.jsx";
 import { Contours, GroundLoopDiagram, ServiceAreaArt, StrataRule } from "../components/Art.jsx";
-import { ArrowRight, ArrowUpRight, Check, MapPin, Phone } from "../components/Icons.jsx";
-import { company, gallery, homeFaqs, scenarios, trustPoints } from "../data/site.js";
+import { ArrowRight, ArrowUpRight, MapPin, Phone } from "../components/Icons.jsx";
+import { company, gallery, homeFaqs, trustPoints } from "../data/site.js";
 
-const stagger = ["lg:pl-0", "lg:pl-8", "lg:pl-16", "lg:pl-0", "lg:pl-8", "lg:pl-16"];
+const startingPoints = [
+  {
+    title: "I need a new well",
+    note: "Residential and commercial well systems.",
+    to: "/services/water-wells",
+  },
+  {
+    title: "My well is producing less",
+    note: "Ask Davidson about low-yield options.",
+    to: "/services/hydro-fracturing",
+  },
+  {
+    title: "I need pump or site work",
+    note: "Pumps, geothermal, trenching, and excavation.",
+    to: "/services/pumps",
+  },
+];
 
 function Hero() {
   return (
     <section className="relative overflow-hidden bg-paper">
-      <Contours className="pointer-events-none absolute -left-32 top-4 h-[620px] w-[860px] text-brand/10" />
-      <div className="container-page relative grid gap-10 pb-12 pt-9 sm:pt-12 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:gap-16 lg:pb-20 lg:pt-16">
-        <div className="relative z-10">
-          <Eyebrow>Turnerville, Georgia · Family-owned</Eyebrow>
-          <h1 className="mt-5 max-w-[14ch] text-[clamp(2.45rem,5.7vw,4.9rem)] leading-[0.97] text-ink">
-            Need a well, pump, or help with <em className="italic text-brand">low water yield?</em>
+      <Contours className="pointer-events-none absolute -right-44 -top-40 h-[640px] w-[900px] text-brand/[0.08]" />
+
+      <div className="container-page relative pb-11 pt-10 sm:pb-12 sm:pt-14 lg:pb-14 lg:pt-16">
+        <div className="max-w-5xl">
+          <Eyebrow className="tracking-[0.13em] sm:tracking-[0.16em]">
+            Well drilling &amp; water services · Northeast Georgia &amp; Western South Carolina
+          </Eyebrow>
+          <h1 className="mt-5 max-w-[21ch] text-[clamp(2.35rem,4.6vw,3.5rem)] leading-[1.02] text-ink">
+            Need a new well—or <em className="italic text-brand">help with the one you have?</em>
           </h1>
-          <p className="mt-6 max-w-[48ch] text-base leading-7 text-ink/75 sm:text-[1.0625rem] sm:leading-8">
-            Davidson Well Drilling helps property owners across Northeast Georgia and Western South Carolina find a
-            practical next step for their well and water system.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Button to="/contact" className="min-h-[3.25rem] px-7">
-              Request an Estimate
-              <ArrowUpRight size={17} />
-            </Button>
-            <ArrowLink href={company.phoneHref}>Call {company.phone}</ArrowLink>
+          <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-14">
+            <p className="max-w-[52ch] text-base leading-7 text-ink/75 sm:text-[1.0625rem] sm:leading-8">
+              Davidson helps with new wells, pumps that have stopped or slowed, low water yield, and the property work
+              around a well system.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:pb-1.5">
+              <Button to="/contact" className="min-h-[3.25rem] px-7">
+                Request an Estimate
+                <ArrowUpRight size={17} />
+              </Button>
+              <ArrowLink href={company.phoneHref}>Call Davidson · {company.phone}</ArrowLink>
+            </div>
           </div>
-          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-line pt-5">
-            {["Family-owned", "Serving the region since 1973", "Residential & commercial systems"].map((item) => (
-              <li key={item} className="flex items-center gap-2 text-[0.75rem] font-medium text-ink/70">
-                <Check size={13} className="text-brand" />
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <div className="relative">
-          <figure className="relative">
-            <div className="overflow-hidden rounded-b-lg rounded-t-[7rem] bg-paper sm:rounded-t-[9rem]">
-              <img
-                src="/images/field-rig.jpg"
-                alt="A truck-mounted drilling rig with its mast raised, set up on a red-brand pad among brands and misty foothill ridges."
-                className="h-[300px] w-full object-cover object-[55%_45%] sm:h-[380px] lg:h-[460px]"
-                fetchPriority="high"
-              />
+        <div id="start" className="mt-10 scroll-mt-28 sm:mt-12">
+          <div className="overflow-hidden rounded-lg border border-line">
+            <div className="flex items-center gap-3 border-b border-line px-5 py-3.5 sm:px-6">
+              <span className="h-px w-5 shrink-0 bg-brand" aria-hidden="true" />
+              <p className="text-[0.625rem] font-semibold uppercase tracking-[0.17em] text-ink/70">
+                Choose a starting point
+              </p>
             </div>
-            <figcaption className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-md bg-paper/95 px-4 py-3 text-[0.6875rem] font-medium text-ink/70 backdrop-blur-sm sm:inset-x-4 sm:bottom-4 sm:text-xs">
-              <span>Drilling rig set up on a foothills property</span>
-              <span className="size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-            </figcaption>
-          </figure>
-          <p className="absolute -left-3 top-6 hidden rounded-full border border-line bg-paper px-4 py-2 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-ink/70 sm:block">
-            Est. 1973
-          </p>
+            <div className="grid md:grid-cols-3">
+              {startingPoints.map((point, index) => (
+                <Link
+                  key={point.title}
+                  to={point.to}
+                  className="group flex min-h-[5.25rem] items-start gap-4 border-t border-line px-5 py-5 transition-colors first:border-t-0 hover:bg-ink/[0.035] sm:px-6 sm:py-6 md:min-h-[6.75rem] md:border-l md:border-t-0 md:first:border-l-0"
+                >
+                  <span className="rule-num mt-0.5 text-[0.6875rem] text-ink/70">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-[1.0625rem] leading-snug text-ink sm:text-[1.15rem]">
+                      {point.title}
+                    </span>
+                    <span className="mt-1 block text-[0.8125rem] leading-6 text-ink/70">{point.note}</span>
+                  </span>
+                  <ArrowUpRight
+                    size={16}
+                    className="mt-1 shrink-0 text-ink/70 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -72,7 +99,7 @@ function TrustBand() {
           >
             <span className="rule-num mt-0.5 text-xs text-ink/70">{String(index + 1).padStart(2, "0")}</span>
             <div>
-              <p className="text-[0.8125rem] font-semibold leading-5 text-ink">{point.label}</p>
+              <p className="min-h-10 text-[0.8125rem] font-semibold leading-5 text-ink sm:min-h-0">{point.label}</p>
               <p className="mt-1 text-xs leading-5 text-ink/70">{point.detail}</p>
             </div>
           </div>
@@ -82,109 +109,66 @@ function TrustBand() {
   );
 }
 
-function Finder() {
-  return (
-    <Section id="start" tone="brand">
-      <Contours className="pointer-events-none absolute -right-40 -top-32 h-[720px] w-[920px] text-brand-bright/15" />
-      <div className="relative grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
-        <div>
-          <Eyebrow light>Start here</Eyebrow>
-          <h2 className="mt-4 text-[clamp(2.4rem,4.6vw,3.9rem)] leading-[1] text-paper">What brings you here?</h2>
-          <p className="mt-5 max-w-sm text-base leading-7 text-paper/70">
-            You don’t need to know the name of the service. Pick the sentence that sounds closest to your situation, and
-            we’ll take it from there.
-          </p>
-          <div className="mt-8 border-t border-line/40 pt-6">
-            <p className="text-sm text-paper/70">Something else, or not sure?</p>
-            <a
-              href={company.phoneHref}
-              className="mt-1 inline-flex min-h-11 items-center gap-2.5 font-display text-2xl text-paper underline decoration-paper/20 underline-offset-8 transition-colors hover:text-paper hover:decoration-brand"
-            >
-              <Phone size={18} className="text-brand-bright" />
-              {company.phone}
-            </a>
-          </div>
-        </div>
-
-        <ul className="border-t border-line/40">
-          {scenarios.map((scenario, index) => (
-            <li key={scenario.title} className="border-b border-line/40">
-              <Link
-                to={scenario.to}
-                className={`group grid grid-cols-[1.9rem_1fr_auto] items-start gap-3 py-5 transition-colors sm:grid-cols-[2.5rem_1fr_auto] sm:gap-5 sm:py-6 ${stagger[index]}`}
-              >
-                <span className="rule-num pt-1 text-[0.6875rem] text-brand-bright">{String(index + 1).padStart(2, "0")}</span>
-                <span>
-                  <span className="block font-display text-[1.15rem] leading-snug text-paper transition-colors group-hover:text-paper sm:text-[1.4rem]">
-                    {scenario.title}
-                  </span>
-                  <span className="mt-1 block text-[0.8125rem] leading-6 text-paper/70">{scenario.note}</span>
-                </span>
-                <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-line/50 text-paper/70 transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-paper">
-                  <ArrowUpRight size={15} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Section>
-  );
-}
-
-function ServiceCard({ to, label, title, copy, items, image, tone = "white", className = "" }) {
-  const tones = {
-    white: "border border-line bg-paper",
-    sand: "border border-line bg-paper",
-    ink: "bg-ink text-paper",
-  };
-  return (
-    <Link
-      to={to}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-lg p-6 transition-colors duration-300 hover:border-brand sm:p-8 ${tones[tone]} ${className}`}
-    >
-      {image && (
-        <div className="relative -mx-6 -mt-6 mb-6 overflow-hidden sm:-mx-8 sm:-mt-8 sm:mb-8">
-          <img
-            src={image.src}
-            alt={image.alt}
-            className={`h-[190px] w-full object-cover sm:h-[210px] ${image.position || "object-center"}`}
-            loading="lazy"
-          />
-        </div>
-      )}
-      <p className={`flex items-center justify-between gap-4 text-[0.625rem] font-semibold uppercase tracking-[0.17em] ${tone === "ink" ? "text-paper/70" : "text-ink/70"}`}>
-        {label}
-        <ArrowUpRight
-          size={16}
-          className={`transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${tone === "ink" ? "text-brand-bright" : "text-brand"}`}
-        />
-      </p>
-      <h3 className={`mt-5 font-display text-[1.6rem] leading-[1.1] sm:text-[1.85rem] ${tone === "ink" ? "text-paper" : "text-ink"}`}>
-        {title}
-      </h3>
-      <p className={`mt-3 text-[0.9375rem] leading-7 ${tone === "ink" ? "text-paper/65" : "text-ink/70"}`}>{copy}</p>
-      {items && (
-        <ul className="mt-5 space-y-2">
-          {items.map((item) => (
-            <li key={item} className={`flex gap-2.5 text-[0.8125rem] leading-6 ${tone === "ink" ? "text-paper/70" : "text-ink/70"}`}>
-              <span className={`mt-2.5 size-1 shrink-0 rounded-full ${tone === "ink" ? "bg-brand-bright" : "bg-brand"}`} />
-              {item}
-            </li>
-          ))}
-        </ul>
-      )}
-      <span
-        className={`mt-auto inline-flex items-center gap-2 pt-6 text-[0.8125rem] font-medium ${
-          tone === "ink" ? "text-paper" : "text-ink"
-        }`}
-      >
-        Learn more
-        <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-      </span>
-    </Link>
-  );
-}
+const serviceGroups = [
+  {
+    title: "Planning a water source",
+    copy: "A new well, or the system that turns it into water at the tap — for a home, a business or a property being developed.",
+    links: [
+      {
+        label: "Residential water wells",
+        note: "New wells for homes and the system around them.",
+        to: "/services/water-wells",
+      },
+      {
+        label: "Commercial water systems",
+        note: "Wells and systems for businesses, farms and larger properties.",
+        to: "/services/commercial",
+      },
+      {
+        label: "Well systems",
+        note: "Pumps, pressure and piping matched to the well.",
+        to: "/services/water-wells",
+      },
+    ],
+  },
+  {
+    title: "Addressing an existing well or pump",
+    copy: "When the water changes — less of it, none at all, or equipment that needs attention — start with what the well is doing.",
+    links: [
+      {
+        label: "Hydro-fracturing",
+        note: "An option to evaluate when a well is producing less water.",
+        to: "/services/hydro-fracturing",
+      },
+      {
+        label: "Pumps & pump service",
+        note: "Sales, service and the equipment around the pump.",
+        to: "/services/pumps",
+      },
+    ],
+  },
+  {
+    title: "Planning other property work",
+    copy: "Ground loops, trenches and closing an old well — the work that sits below and beside the building.",
+    links: [
+      {
+        label: "Geothermal vertical loops",
+        note: "Drilling and down-hole loop installation.",
+        to: "/services/geothermal",
+      },
+      {
+        label: "Trenching & excavation",
+        note: "Line trenches, access and site ground work.",
+        to: "/services/site-work",
+      },
+      {
+        label: "Well abandonment",
+        note: "Permanent closure of a well no longer in use.",
+        to: "/services/well-abandonment",
+      },
+    ],
+  },
+];
 
 function ServicesOverview() {
   return (
@@ -193,91 +177,93 @@ function ServicesOverview() {
         eyebrow="Services"
         title={
           <>
-            Well and water services, <em className="italic text-brand">explained clearly.</em>
+            Well and water services, <em className="italic text-brand">grouped by what you need.</em>
           </>
         }
-        lead="Broad enough to cover a whole property, specific enough to tell you what each part of the work is for. Start with the service that matches your situation."
+        lead="Three starting points, and the services inside each one. If you are not sure where you fit, a short call is enough to work it out."
         action={<ArrowLink to="/services">All services</ArrowLink>}
       />
 
-      <div className="mt-10 grid gap-4 sm:mt-12 lg:grid-cols-12">
-        <Reveal className="lg:col-span-7">
-          <Link
-            to="/services/water-wells"
-            className="group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-paper"
-          >
-            <div className="relative overflow-hidden">
+      <div className="mt-10 border-t border-line sm:mt-12">
+        {serviceGroups.map((group, index) => (
+          <Reveal key={group.title} delay={index * 60}>
+            <div className="grid gap-6 border-b border-line py-8 md:grid-cols-[0.82fr_1.18fr] md:gap-14 md:py-10">
+              <div>
+                <h3 className="max-w-sm font-display text-[1.35rem] leading-[1.14] text-ink sm:text-[1.7rem]">
+                  {group.title}
+                </h3>
+                <p className="mt-3 max-w-sm text-[0.9375rem] leading-7 text-ink/70">{group.copy}</p>
+              </div>
+              <ul className="grid content-start gap-x-10 gap-y-1 sm:grid-cols-2">
+                {group.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      to={link.to}
+                      className="group -mx-3 block rounded-md px-3 py-3 transition-colors hover:bg-ink/[0.035]"
+                    >
+                      <span className="flex items-baseline gap-2">
+                        <span className="text-[0.9375rem] font-medium leading-6 text-ink">{link.label}</span>
+                        <ArrowRight
+                          size={14}
+                          className="shrink-0 text-ink/70 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-brand"
+                        />
+                      </span>
+                      <span className="mt-0.5 block text-[0.8125rem] leading-6 text-ink/70">{link.note}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function WaterWellFeature() {
+  return (
+    <Section tone="sand">
+      <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16">
+        <Reveal>
+          <figure>
+            <div className="overflow-hidden rounded-lg">
               <img
                 src="/images/well-head.jpg"
-                alt="A steel wellhead and casing in grass beside a gravel drive, with coiled pipe and a service truck in the background."
-                className="h-[200px] w-full object-cover object-[50%_62%] transition-transform duration-700 group-hover:scale-[1.02] sm:h-[220px]"
+                alt="A steel wellhead and casing set in grass beside a gravel drive, with coiled pipe and a service truck behind."
+                className="h-[260px] w-full object-cover object-[50%_62%] sm:h-[320px] lg:h-[360px]"
                 loading="lazy"
               />
-              <p className="absolute left-4 top-4 rounded-full bg-paper/95 px-3.5 py-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-ink/70">
-                Residential &amp; commercial
-              </p>
             </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <p className="flex items-center justify-between gap-4 text-[0.625rem] font-semibold uppercase tracking-[0.17em] text-ink/70">
-                Water wells &amp; systems
-                <ArrowUpRight size={16} className="text-brand transition-transform group-hover:-translate-y-0.5" />
-              </p>
-              <h3 className="mt-4 font-display text-[1.7rem] leading-[1.1] text-ink sm:text-[2.1rem]">
-                A reliable supply, from the first hole to the system in the house.
-              </h3>
-              <p className="mt-3 max-w-xl text-[0.9375rem] leading-7 text-ink/70">
-                Drilled water wells and well systems for homes and businesses, with the pump, controls and piping that
-                make the well useful. The scope is explained before the work begins.
-              </p>
-              <span className="mt-auto inline-flex items-center gap-2 pt-6 text-[0.8125rem] font-medium text-ink">
-                Water wells &amp; well systems <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-              </span>
-            </div>
-          </Link>
+            <figcaption className="mt-3 flex items-start gap-3 text-xs leading-5 text-ink/70">
+              <span className="mt-2 h-px w-5 shrink-0 bg-ink/25" aria-hidden="true" />
+              Illustrative image: a wellhead and casing at the surface, with the pump and system below.
+            </figcaption>
+          </figure>
         </Reveal>
 
-        <Reveal delay={80} className="lg:col-span-5">
-          <ServiceCard
-            to="/services/pumps"
-            label="Pumps & service"
-            title="Pump sales, service, and the equipment around them."
-            copy="Submersible pumps and pump service for systems that have stopped, slowed down, or need attention."
-            items={["Pump sales and service", "Franklin Electric submersible pumps", "Pressure and control equipment"]}
-            image={{
-              src: "/images/pump-equipment.jpg",
-              alt: "A submersible pump on a pallet beside a pressure tank and control box, with a service truck behind.",
-              position: "object-[50%_58%]",
-            }}
-            tone="sand"
-          />
-        </Reveal>
-
-        <Reveal delay={40} className="lg:col-span-4">
-          <ServiceCard
-            to="/services/site-work"
-            label="Site work & closure"
-            title="Trenching, excavating, and well abandonment."
-            copy="The ground work around a well — line trenches, site excavation, and permanently closing a well that is no longer in use."
-          />
-        </Reveal>
-
-        <Reveal delay={120} className="lg:col-span-8">
-          <ServiceCard
-            to="/services/hydro-fracturing"
-            label="Low-yield wells"
-            title="Before you drill again, ask about the well you have."
-            copy="Hydro-fracturing is a service for existing wells that are producing less water. It isn’t right for every well, and it isn’t a guaranteed fix — but it may be worth a conversation before a new well is planned."
-            tone="ink"
-          />
-        </Reveal>
-      </div>
-
-      <div className="mt-4 flex flex-col gap-4 rounded-lg border border-line px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p className="text-sm leading-6 text-ink/70">
-          <span className="font-medium text-ink">Geothermal vertical loops.</span> Drilling and down-hole installation,
-          working alongside your HVAC contractor.
-        </p>
-        <ArrowLink to="/services/geothermal">Explore geothermal</ArrowLink>
+        <div>
+          <Eyebrow>New wells &amp; well systems</Eyebrow>
+          <h2 className="mt-4 max-w-lg text-[clamp(2.2rem,4.2vw,3.5rem)] leading-[1.02] text-ink">
+            A new well starts with the property.
+          </h2>
+          <p className="mt-5 max-w-lg text-base leading-7 text-ink/70">
+            For a home, a business or a property being developed, the conversation starts with the site: where it is,
+            what the water will serve, how the drilling rig can get in, and what is already known about the ground and
+            any older well.
+          </p>
+          <p className="mt-4 max-w-lg text-base leading-7 text-ink/70">
+            From there, Davidson can walk through the well and the system around it — pump, controls and piping — and
+            explain the scope before the work begins.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Button to="/contact">
+              Request an Estimate
+              <ArrowUpRight size={16} />
+            </Button>
+            <ArrowLink to="/services/water-wells">Water wells &amp; well systems</ArrowLink>
+          </div>
+        </div>
       </div>
     </Section>
   );
@@ -336,6 +322,74 @@ function HydroFeature() {
             </li>
           ))}
         </ol>
+      </div>
+    </Section>
+  );
+}
+
+const pumpDetails = [
+  {
+    label: "Pump sales",
+    value: "Submersible pumps for residential and commercial systems, with current models and availability confirmed when you call.",
+  },
+  {
+    label: "Pump service",
+    value: "For a pump that has stopped, cycles on and off, or isn’t holding pressure the way it used to.",
+  },
+  {
+    label: "Equipment around it",
+    value: "Pressure tanks, switches and controls — the parts that keep water moving once the pump is in the well.",
+  },
+];
+
+function PumpFeature() {
+  return (
+    <Section tone="white">
+      <div className="grid gap-9 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:items-center lg:gap-14">
+        <Reveal>
+          <figure>
+            <div className="overflow-hidden rounded-lg">
+              <img
+                src="/images/pump-equipment.jpg"
+                alt="A submersible pump on a pallet beside a pressure tank and control box, with a service truck parked behind."
+                className="h-[220px] w-full object-cover object-[50%_58%] sm:h-[260px] lg:h-[300px]"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="mt-3 flex items-start gap-3 text-xs leading-5 text-ink/70">
+              <span className="mt-2 h-px w-5 shrink-0 bg-ink/25" aria-hidden="true" />
+              Illustrative image: a submersible pump and pressure tank before installation.
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        <div>
+          <Eyebrow>Pumps &amp; water systems</Eyebrow>
+          <h2 className="mt-4 max-w-xl text-[clamp(2.2rem,4.2vw,3.5rem)] leading-[1.02] text-ink">
+            When the pump is the problem.
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-7 text-ink/70">
+            No water, low pressure or a pump that keeps cycling can have more than one cause. Describe what you are
+            seeing and hearing, and the conversation can start with the system rather than a part number.
+          </p>
+
+          <dl className="mt-7 grid gap-x-10 border-t border-line sm:grid-cols-2">
+            {pumpDetails.map((detail) => (
+              <div key={detail.label} className="border-b border-line py-4">
+                <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink">{detail.label}</dt>
+                <dd className="mt-1.5 text-[0.875rem] leading-6 text-ink/70">{detail.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Button to="/services/pumps" variant="ink">
+              Pumps &amp; pump service
+              <ArrowUpRight size={16} />
+            </Button>
+            <ArrowLink href={company.phoneHref}>Talk through a pump problem</ArrowLink>
+          </div>
+        </div>
       </div>
     </Section>
   );
@@ -462,14 +516,14 @@ function GeothermalFeature() {
 
 function Story() {
   return (
-    <Section tone="white">
+    <Section tone="sand">
       <div className="grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-16">
         <Reveal className="relative">
           <div className="overflow-hidden rounded-lg">
             <img
               src="/images/ridges.jpg"
               alt="Layered blue-green ridges of the Appalachian foothills fading into morning fog in Northeast Georgia."
-              className="h-[280px] w-full object-cover object-center sm:h-[360px] lg:h-[400px]"
+              className="h-[280px] w-full object-cover object-center sm:h-[340px] lg:h-[360px]"
               loading="lazy"
             />
           </div>
@@ -646,11 +700,12 @@ export default function Home() {
       />
       <Hero />
       <TrustBand />
-      <Finder />
       <ServicesOverview />
+      <WaterWellFeature />
       <HydroFeature />
-      <Process />
+      <PumpFeature />
       <GeothermalFeature />
+      <Process />
       <Story />
       <Gallery />
       <ServiceArea />

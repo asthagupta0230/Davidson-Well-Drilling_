@@ -24,11 +24,13 @@ Requires Node 20.19+ or 22.12+.
 | --- | --- |
 | `/` | Homepage: hero, trust markers, service finder, service overview, hydro-fracturing and geothermal features, process, story, gallery, service area, FAQs, closing CTA |
 | `/services` | Services organised by customer situation, with links to detail pages |
-| `/services/water-wells` | Residential and commercial wells and systems, what to prepare, well diagram |
+| `/services/water-wells` | Residential wells and systems, what to prepare, well diagram |
+| `/services/commercial` | Commercial wells and systems for businesses, farms and larger properties |
 | `/services/pumps` | Pump sales and service, symptoms, what to have ready |
 | `/services/hydro-fracturing` | Low-yield wells: suitability, three-step approach, what a website cannot decide |
 | `/services/geothermal` | Vertical ground-loop scope, coordination with the HVAC contractor, ground-loop diagram |
-| `/services/site-work` | Trenching, excavating, well abandonment, site-specific questions |
+| `/services/site-work` | Trenching and excavation, site-specific questions |
+| `/services/well-abandonment` | Closing a well that is no longer in use, requirements and process |
 | `/products` | Submersible pumps and equipment currently sold/serviced (confirmed by phone) |
 | `/about` | Verified company story, values, timeline, local contact details |
 | `/faqs` | Questions grouped by wells, pumps, hydro-fracturing, geothermal, estimates |

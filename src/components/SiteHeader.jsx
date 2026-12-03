@@ -15,13 +15,13 @@ const navLinks = [
 function UtilityStrip() {
   return (
     <div className="bg-ink text-paper">
-      <div className="container-page flex min-h-9 items-center justify-between gap-3 py-2 text-[0.625rem] font-medium uppercase tracking-[0.12em] sm:gap-4 sm:text-[0.6875rem] sm:tracking-[0.15em]">
+      <div className="container-page flex min-h-11 items-center justify-between gap-3 py-1 text-[0.625rem] font-medium uppercase tracking-[0.12em] sm:gap-4 sm:text-[0.6875rem] sm:tracking-[0.15em]">
         <p className="flex min-w-0 items-center gap-2 text-paper/65">
           <MapPin size={13} className="hidden shrink-0 text-brand-bright sm:block" />
           <span className="hidden truncate sm:inline">Serving Northeast Georgia &amp; Western South Carolina since 1973</span>
           <span className="truncate text-[0.5625rem] tracking-[0.1em] sm:hidden">Northeast GA &amp; Western SC</span>
         </p>
-        <a href={company.phoneHref} className="flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap text-paper/85 transition-colors hover:text-paper sm:gap-2 sm:tracking-[0.15em]">
+        <a href={company.phoneHref} className="flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap text-paper/85 transition-colors hover:text-paper sm:gap-2 sm:tracking-[0.15em]">
           <Phone size={13} className="hidden shrink-0 text-brand-bright sm:block" />
           {company.phone}
         </a>
@@ -100,7 +100,7 @@ function ServicesMenu({ path, onNavigate }) {
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <div className="rounded-lg border border-line bg-paper p-2 shadow-[0_28px_60px_-20px_rgba(51,51,51,0.25)]">
+        <div className="max-h-[min(34rem,calc(100vh-8rem))] overflow-y-auto rounded-lg border border-line bg-paper p-2 shadow-[0_28px_60px_-20px_rgba(51,51,51,0.25)]">
           {navServices.map((service) => (
             <Link
               key={service.slug}
@@ -138,6 +138,8 @@ function ServicesMenu({ path, onNavigate }) {
 export function SiteHeader() {
   const { path } = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerOffset, setHeaderOffset] = useState(0);
+  const headerRef = useRef(null);
   const panelRef = useRef(null);
   const toggleRef = useRef(null);
 
@@ -149,6 +151,9 @@ export function SiteHeader() {
     if (!menuOpen) return undefined;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const measure = () => setHeaderOffset(headerRef.current ? Math.max(0, Math.round(headerRef.current.getBoundingClientRect().bottom)) : 0);
+    measure();
+    window.addEventListener("resize", measure);
     panelRef.current?.focus({ preventScroll: true });
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -174,6 +179,7 @@ export function SiteHeader() {
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener("resize", measure);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
@@ -187,7 +193,7 @@ export function SiteHeader() {
         Skip to content
       </a>
       <UtilityStrip />
-      <div className="sticky top-0 z-50">
+      <div ref={headerRef} className="sticky top-0 z-50">
         <header className="border-b border-line bg-paper/95 backdrop-blur-md">
           <div className="container-page flex min-h-[4.25rem] items-center justify-between gap-3 py-3 sm:min-h-[4.5rem] sm:gap-6">
             <Logo />
@@ -254,9 +260,10 @@ export function SiteHeader() {
           aria-modal="true"
           aria-label="Site menu"
           tabIndex={-1}
-          className="fixed inset-0 z-40 overflow-y-auto bg-paper pt-28 outline-none sm:pt-32 lg:hidden"
+          style={{ paddingTop: `${headerOffset}px` }}
+          className="fixed inset-0 z-40 flex flex-col bg-paper outline-none lg:hidden"
         >
-          <div className="container-page pb-16">
+          <div className="container-page min-h-0 flex-1 overflow-y-auto pb-16">
             <p className="eyebrow text-ink/70">Services</p>
             <ul className="mt-4 border-t border-line">
               {navServices.map((service) => (
